@@ -1,0 +1,14 @@
+const storage = require('./admin/storage');
+
+module.exports = async function handler(req, res) {
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return res.status(405).json({ error: 'Метод не поддерживается.' });
+  }
+  try {
+    const result = await storage.read('ALATOO:public-content:v1');
+    return res.status(200).json(result.value || {});
+  } catch {
+    return res.status(200).json({});
+  }
+};

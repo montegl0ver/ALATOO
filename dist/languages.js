@@ -5,7 +5,7 @@ const translations = {
     description: 'Откройте Кыргызстан: путешествия к Иссык-Кулю, Сон-Кулю и вершинам Тянь-Шаня.',
     home: 'ALA TOO — главная',
     menu: 'Открыть меню',
-    nav: ['Наши маршруты', 'Даты туров', 'О нас', 'Полезно знать', 'Спланировать поездку ↗'],
+    nav: ['Главная', 'Туры', 'О нас', 'Партнёрам', 'Впечатления', 'Контакты', 'Спланировать поездку ↗'],
     hero: ['Там, где начинается свобода', 'Кыргызстан.<br>Ближе к горам.<br><em>Ближе к себе.</em>', 'Тропы Тянь-Шаня, тишина высокогорных озёр и тепло кочевого гостеприимства. Найдите своё путешествие.', 'Открыть маршруты', 'Центральная Азия · Кыргызстан', 'Впечатления, которые останутся с вами', 'Листайте, чтобы почувствовать ↓'],
     strip: ['Горы и неторопливые дороги', 'Знакомство с культурой', 'Маршруты в своём ритме', 'От озёр до перевалов'],
     toursIntro: ['Выберите своё приключение', 'У каждого пути —<br>своя история', 'Первые шаги в горах или неделя вдали от суеты — начните с того, что вам близко.'],
@@ -14,14 +14,15 @@ const translations = {
       lake: { badge: 'Вода, горы и ничего лишнего', duration: '◷ 5 дней', pace: '○ Спокойный ритм', title: 'Вокруг Иссык-Куля', description: 'Берега большого озера, ущелья и прогулки по окрестностям Каракола.', season: 'Июнь — сентябрь', aria: 'Подробнее о маршруте вокруг Иссык-Куля', detail: 'Путешествие для знакомства с озером и природой его окрестностей.', days: ['Выезд из Бишкека и дорога к озеру.', 'Прогулки по северному берегу.', 'Переезд в Каракол и знакомство с городом.', 'Южный берег: пейзажи и остановки по пути.', 'Возвращение в Бишкек.'] },
       mountain: { badge: 'Для тех, кого зовут вершины', duration: '◷ 3 дня', pace: '△ Активный маршрут', title: 'Тропами Ала-Арчи', description: 'Хвойный воздух, горные реки и пешие маршруты среди вершин.', season: 'Июнь — сентябрь', aria: 'Подробнее о маршруте по Ала-Арче', detail: 'Несколько дней с базой в Бишкеке и выездами в горы. Конкретные тропы выбираются по подготовке группы.', days: ['Приезд, подготовка и знакомство с маршрутом.', 'Выезд в Ала-Арчу и прогулка по долине.', 'Дополнительный пеший маршрут по силам группы и возвращение.'] },
       culture: { badge: 'Почувствовать другой ритм', duration: '◷ 4 дня', pace: '○ Вдали от города', title: 'Под небом Сон-Куля', description: 'Высокогорное озеро, ночёвки в юрте и знакомство с жизнью на жайлоо.', season: 'Июль — август', aria: 'Подробнее о маршруте на Сон-Куль', detail: 'Неспешный маршрут к высокогорному озеру с ночёвкой в юрточном лагере.', days: ['Дорога из Бишкека в Кочкор.', 'Переезд к Сон-Кулю при подходящих дорожных условиях.', 'День у озера и знакомство с бытом на жайлоо.', 'Возвращение в Бишкек.'] },
+      jyrgalan: { badge: 'Пешие походы по долине Джыргалан', duration: '◷ 5 дней', pace: '△ Пешие походы', title: 'Пешком по Джыргалану', description: 'Пятидневный маршрут с пешими прогулками по долине Джыргалан.', season: 'Июнь — октябрь', aria: 'Подробнее о маршруте Пешком по Джыргалану', detail: 'Пятидневный маршрут с пешими прогулками по долине Джыргалан.', start: 'Джыргалан', price: 'Цена по запросу', days: [] },
     },
     routeNote: 'Организуем индивидуальные и небольшие групповые поездки. Маршрут, темп и состав услуг согласовываются с учётом сезона и подготовки.',
     story: ['Горный пейзаж', 'Больше природы. Больше настоящего.', 'Страна, которую чувствуешь', 'Здесь роскошь —<br>это пространство', 'Проснуться от света за полотном юрты. Разделить горячий чай после дороги. Остановиться у озера просто потому, что не хочется ехать дальше.', 'Кыргызстан приглашает замедлиться: пройти по горной тропе, познакомиться с традициями и увидеть, сколько разного может вместить одно путешествие.', 'Озёра, ущелья и открытые горизонты', 'Юрты, местная кухня и живые традиции', 'Время для открытий и для себя'],
     planning: {
       intro: ['Первый шаг к путешествию', 'Каким будет<br>ваш Кыргызстан?', 'Расскажите о формате и датах поездки. Мы подберём маршрут, программу и вариант размещения под вашу компанию.', 'Оставьте контакт для расчёта и уточнения программы. Заявка не является подтверждением бронирования.'],
-      name: 'Как к вам обращаться', contact: 'Telegram или телефон', interest: 'Что вас вдохновляет?', month: 'Когда хотите поехать?', consent: 'Согласен(на) на передачу контакта организатору для ответа на заявку.',
+      name: 'Как к вам обращаться', email: 'Email', contact: 'Telegram или телефон', interest: 'Выберите тур', travellers: 'Число путешественников', topic: 'Тема заявки', month: 'Когда хотите поехать?', message: 'Сообщение', consent: 'Согласен(на) на передачу контакта организатору для ответа на заявку.',
       namePlaceholder: 'Ваше имя', contactPlaceholder: '@username или +996...',
-      interests: ['Озёра и спокойный отдых', 'Горы и пешие маршруты', 'Юрты и культура кочевников'],
+      interests: ['Вокруг Иссык-Куля', 'Тропами Ала-Арчи', 'Под небом Сон-Куля', 'Джыргалан'],
       months: ['Пока выбираю', 'Июнь', 'Июль', 'Август', 'Сентябрь'],
       submit: 'Отправить заявку', sending: 'Отправляем заявку...', success: 'Заявка отправлена организатору. Мы свяжемся с вами для расчёта и уточнения маршрута.', error: 'Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.', download: 'Скачать программу ↓', memoNote: 'Итоговая программа составляется по датам поездки с учётом погоды, подготовки группы и доступности маршрута. Бронирование подтверждается отдельно.',
     },
@@ -35,7 +36,7 @@ const translations = {
     description: 'Discover Kyrgyzstan: travel to Issyk-Kul, Song-Kul and the peaks of the Tian Shan.',
     home: 'ALA TOO — home',
     menu: 'Open menu',
-    nav: ['Our routes', 'Tour dates', 'About us', 'Travel tips', 'Plan your trip ↗'],
+    nav: ['Home', 'Tours', 'About us', 'For partners', 'Experiences', 'Contacts', 'Plan your trip ↗'],
     hero: ['Where freedom begins', 'Kyrgyzstan.<br>Closer to the mountains.<br><em>Closer to yourself.</em>', 'Tian Shan trails, quiet alpine lakes and the warmth of nomadic hospitality. Find a journey of your own.', 'Explore routes', 'Central Asia · Kyrgyzstan', 'Memories that stay with you', 'Scroll to explore ↓'],
     strip: ['Mountains and unhurried roads', 'A glimpse of local culture', 'Journeys at your own pace', 'From lakes to mountain passes'],
     toursIntro: ['Choose your adventure', 'Every path has<br>a story', 'From your first mountain walk to a week away from the crowds, start with what feels right.'],
@@ -44,14 +45,15 @@ const translations = {
       lake: { badge: 'Water, mountains and room to breathe', duration: '◷ 5 days', pace: '○ Easy pace', title: 'Around Issyk-Kul', description: 'The lakeshore, mountain gorges and walks around Karakol.', season: 'June — September', aria: 'More about the Issyk-Kul route', detail: 'A trip to discover the lake and the landscapes around it.', days: ['Depart Bishkek and travel to the lake.', 'Explore the northern shore.', 'Travel to Karakol and discover the town.', 'Take in the southern shore and stop along the way.', 'Return to Bishkek.'] },
       mountain: { badge: 'For those drawn to the peaks', duration: '◷ 3 days', pace: '△ Active route', title: 'Trails of Ala-Archa', description: 'Pine-scented air, mountain streams and hiking beneath the peaks.', season: 'June — September', aria: 'More about the Ala-Archa route', detail: 'Several days based in Bishkek with trips into the mountains. Trails are chosen to suit the group.', days: ['Arrive, prepare and review the route.', 'Visit Ala-Archa and walk through the valley.', 'Take an additional hike suited to the group, then return.'] },
       culture: { badge: 'Find a different rhythm', duration: '◷ 4 days', pace: '○ Far from the city', title: 'Under the skies of Song-Kul', description: 'An alpine lake, a night in a yurt and a glimpse of life on the jailoo.', season: 'July — August', aria: 'More about the Song-Kul route', detail: 'An unhurried trip to a high-altitude lake, with a night at a yurt camp.', days: ['Travel from Bishkek to Kochkor.', 'Continue to Song-Kul when road conditions allow.', 'Spend a day by the lake and discover life on the jailoo.', 'Return to Bishkek.'] },
+      jyrgalan: { badge: 'Hiking through the Jyrgalan valley', duration: '◷ 5 days', pace: '△ Hiking', title: 'Hiking Jyrgalan', description: 'A five-day route with hiking walks through the Jyrgalan valley.', season: 'June — October', aria: 'More about the Hiking Jyrgalan route', detail: 'A five-day route with hiking walks through the Jyrgalan valley.', start: 'Jyrgalan', price: 'Price on request', days: [] },
     },
     routeNote: 'We organize private and small-group trips. The route, pace and services are tailored to the season and the group’s experience.',
     story: ['Mountain landscape', 'More nature. More real.', 'A country you can feel', 'Here, luxury is<br>having space', 'Wake to light through a yurt wall. Share hot tea after the road. Stop by a lake simply because you do not want to leave yet.', 'Kyrgyzstan invites you to slow down: walk a mountain trail, meet local traditions and discover how much one journey can hold.', 'Lakes, gorges and open horizons', 'Yurts, local food and living traditions', 'Time to explore and time for yourself'],
     planning: {
       intro: ['The first step of your journey', 'What will<br>your Kyrgyzstan be?', 'Tell us the dates and format of your trip. We will tailor the route, itinerary and accommodation to your group.', 'Leave your contact for a quote and itinerary details. This request is not a booking confirmation.'],
-      name: 'What should we call you?', contact: 'Telegram or phone', interest: 'What are you drawn to?', month: 'When would you like to go?', consent: 'I agree to share my contact details with the organizer so they can reply to my request.',
+      name: 'What should we call you?', email: 'Email', contact: 'Telegram or phone', interest: 'Choose a tour', travellers: 'Number of travellers', topic: 'Request topic', month: 'When would you like to go?', message: 'Message', consent: 'I agree to share my contact details with the organizer so they can reply to my request.',
       namePlaceholder: 'Your name', contactPlaceholder: '@username or phone number',
-      interests: ['Lakes and a relaxed stay', 'Mountains and hiking', 'Yurts and nomadic culture'],
+      interests: ['Around Issyk-Kul', 'Trails of Ala-Archa', 'Under the skies of Song-Kul', 'Jyrgalan'],
       months: ['Still deciding', 'June', 'July', 'August', 'September'],
       submit: 'Send request', sending: 'Sending your request...', success: 'Your request has been sent to the organizer. We will contact you to prepare a quote and confirm the route.', error: 'Could not send your request. Check your connection and try again.', download: 'Download itinerary ↓', memoNote: 'The final itinerary is prepared for your travel dates, considering weather, group experience and route availability. A separate booking confirmation is required.',
     },
@@ -65,7 +67,7 @@ const translations = {
     description: 'Кыргызстанды ачыңыз: Ысык-Көлгө, Соң-Көлгө жана Тянь-Шандын чокуларына саякаттаңыз.',
     home: 'ALA TOO — башкы бет',
     menu: 'Менюну ачуу',
-    nav: ['Маршруттар', 'Саякат күндөрү', 'Биз жөнүндө', 'Пайдалуу маалымат', 'Саякатты пландоо ↗'],
+    nav: ['Башкы бет', 'Саякаттар', 'Биз жөнүндө', 'Өнөктөштөргө', 'Көз карандылыктар', 'Байланыштар', 'Саякатты пландоо ↗'],
     hero: ['Эркиндик башталган жер', 'Кыргызстан.<br>Тоолорго жакын.<br><em>Өзүңүзгө жакын.</em>', 'Тянь-Шандын жолдору, бийик тоолуу көлдөрдүн тынчтыгы жана көчмөн меймандостугу. Өзүңүзгө ылайык саякатты табыңыз.', 'Маршруттарды көрүү', 'Борбордук Азия · Кыргызстан', 'Эсте кала турган көз ирмемдер', 'Улантуу үчүн ылдый жылдырыңыз ↓'],
     strip: ['Тоолор жана жай жолдор', 'Маданият менен таанышуу', 'Өз ыргагыңыздагы маршруттар', 'Көлдөрдөн ашууларга чейин'],
     toursIntro: ['Өзүңүзгө ылайык саякатты тандаңыз', 'Ар бир жолдун<br>өз баяны бар', 'Тоодогу алгачкы сейилден тартып, бир жумалык сапарга чейин — өзүңүзгө жакынынан баштаңыз.'],
@@ -74,14 +76,15 @@ const translations = {
       lake: { badge: 'Суу, тоолор жана бейпилдик', duration: '◷ 5 күн', pace: '○ Жай темп', title: 'Ысык-Көл айланасы', description: 'Көл жээги, капчыгайлар жана Караколдун айланасындагы сейилдер.', season: 'Июнь — сентябрь', aria: 'Ысык-Көл маршруту тууралуу кененирээк', detail: 'Көл жана анын айланасындагы жаратылыш менен таанышуу сапары.', days: ['Бишкектен көлгө жол тартуу.', 'Түндүк жээкти кыдыруу.', 'Караколго барып, шаар менен таанышуу.', 'Түштүк жээктеги кооз жерлерге токтоо.', 'Бишкекке кайтуу.'] },
       mountain: { badge: 'Чокуларга умтулгандар үчүн', duration: '◷ 3 күн', pace: '△ Активдүү маршрут', title: 'Ала-Арча жолдору', description: 'Ийне жалбырактуу токойдун абасы, тоо суулары жана чокулар арасындагы жөө жолдор.', season: 'Июнь — сентябрь', aria: 'Ала-Арча маршруту тууралуу кененирээк', detail: 'Бишкекте жайгашып, тоого бир нече жолу чыгуу. Жолдор топтун даярдыгына жараша тандалат.', days: ['Келүү, даярдык жана маршрут менен таанышуу.', 'Ала-Арчага барып, өрөөндө сейилдөө.', 'Топтун мүмкүнчүлүгүнө жараша жөө жүрүш жана кайтуу.'] },
       culture: { badge: 'Башка ыргакты сезиңиз', duration: '◷ 4 күн', pace: '○ Шаардан алыс', title: 'Соң-Көл асманында', description: 'Бийик тоолуу көл, боз үйдөгү түнөк жана жайлоодогу жашоо менен таанышуу.', season: 'Июль — август', aria: 'Соң-Көл маршруту тууралуу кененирээк', detail: 'Бийик тоолуу көлгө шашпай саякат жана боз үй лагеринде түнөө.', days: ['Бишкектен Кочкорго жол тартуу.', 'Жол шарттары ылайыктуу болсо, Соң-Көлгө чыгуу.', 'Көл жээгинде эс алып, жайлоо турмушу менен таанышуу.', 'Бишкекке кайтуу.'] },
+      jyrgalan: { badge: 'Жыргалан өрөөнүндө жөө жүрүш', duration: '◷ 5 күн', pace: '△ Жөө жүрүштөр', title: 'Жыргаланга жөө барып', description: 'Жыргалан өрөөнүндө жөө сейилдөө менен беш күндүк маршрут.', season: 'Июнь — октябрь', aria: 'Жыргаланга жөө бара турган маршрут тууралуу', detail: 'Жыргалан өрөөнүндө жөө сейилдөө менен беш күндүк маршрут.', start: 'Жыргалан', price: 'Баасы суроо-талап боюнча', days: [] },
     },
     routeNote: 'Жекече жана чакан топтук сапарларды уюштурабыз. Маршрут, темп жана кызматтар мезгилге жана топтун даярдыгына жараша түзүлөт.',
     story: ['Тоолуу көрүнүш', 'Көбүрөөк жаратылыш. Көбүрөөк чыныгы сезим.', 'Жүрөккө жакын өлкө', 'Бул жерде байлык —<br>кең мейкиндик', 'Боз үйдүн түндүгүнөн түшкөн жарыкка ойгонуу. Жолдон кийин ысык чай ичүү. Көл жээгинде дагы калгыңыз келген үчүн токтоо.', 'Кыргызстан шашпай эс алууга чакырат: тоо жолу менен басып, салттар менен таанышып, бир саякатка канча таасир батарына күбө болуңуз.', 'Көлдөр, капчыгайлар жана кең мейкиндик', 'Боз үйлөр, жергиликтүү тамак жана салттар', 'Жаңы нерселерди көрүүгө жана өзүңүзгө убакыт'],
     planning: {
       intro: ['Саякатка алгачкы кадам', 'Сиздин Кыргызстаныңыз<br>кандай болот?', 'Сапардын форматын жана күндөрүн айткыла. Маршрут, программа жана түнөө вариантын топко ылайыкташтырабыз.', 'Баасын эсептеп, программаны тактоо үчүн байланыш маалыматыңызды калтырыңыз. Бул өтүнүч брондоо ырастоосу эмес.'],
-      name: 'Сизге кантип кайрылалы?', contact: 'Telegram же телефон', interest: 'Сизди эмне кызыктырат?', month: 'Качан барууну каалайсыз?', consent: 'Өтүнүчүмө жооп берүү үчүн байланыш маалыматымды уюштуруучуга берүүгө макулмун.',
+      name: 'Сизге кантип кайрылалы?', email: 'Email', contact: 'Telegram же телефон', interest: 'Саякатты тандаңыз', travellers: 'Саякатчылардын саны', topic: 'Өтүнүч темасы', month: 'Качан барууну каалайсыз?', message: 'Билдирүү', consent: 'Өтүнүчүмө жооп берүү үчүн байланыш маалыматымды уюштуруучуга берүүгө макулмун.',
       namePlaceholder: 'Атыңыз', contactPlaceholder: '@username же телефон номери',
-      interests: ['Көлдөр жана тынч эс алуу', 'Тоолор жана жөө жүрүштөр', 'Боз үйлөр жана көчмөндөр маданияты'],
+      interests: ['Ысык-Көл айланасы', 'Ала-Арча жолдору', 'Соң-Көл асманында', 'Жыргалан'],
       months: ['Азырынча тандай элекмин', 'Июнь', 'Июль', 'Август', 'Сентябрь'],
       submit: 'Өтүнүч жөнөтүү', sending: 'Өтүнүч жөнөтүлүүдө...', success: 'Өтүнүч уюштуруучуга жөнөтүлдү. Баасы жана маршрут боюнча сиз менен байланышабыз.', error: 'Өтүнүч жөнөтүлгөн жок. Интернет байланышын текшерип, кайра аракет кылыңыз.', download: 'Программаны жүктөө ↓', memoNote: 'Акыркы программа сапардын күндөрүнө, аба ырайына, топтун даярдыгына жана маршруттун жеткиликтүүлүгүнө жараша түзүлөт. Брондоо өзүнчө ырасталат.',
     },
@@ -99,6 +102,7 @@ const routeDetails = {
       lake: { stops: 'Бишкек → северный берег → Каракол → южный берег → Бишкек', activity: 'Спокойные прогулки и переезды с остановками.', lodging: 'Размещение подбирается по программе и бюджету поездки.' },
       mountain: { stops: 'Бишкек → ущелье Ала-Арча → Бишкек', activity: 'Пешие прогулки; сложность троп подбирается по подготовке группы.', lodging: 'Базирование в Бишкеке; размещение необходимо согласовать.' },
       culture: { stops: 'Бишкек → Кочкор → Сон-Куль → Бишкек', activity: 'Переезды по горным дорогам и прогулки у озера; маршрут зависит от условий.', lodging: 'Ночёвка в юрточном лагере.' },
+      jyrgalan: { stops: 'Джыргалан', activity: 'Пешие походы по долине Джыргалан.', lodging: 'Уточняется' },
     },
   },
   en: {
@@ -108,6 +112,7 @@ const routeDetails = {
       lake: { stops: 'Bishkek → north shore → Karakol → south shore → Bishkek', activity: 'Easy walks and scenic drives with stops.', lodging: 'Accommodation is selected based on the itinerary and budget.' },
       mountain: { stops: 'Bishkek → Ala-Archa gorge → Bishkek', activity: 'Hiking; trail difficulty is chosen to match the group.', lodging: 'Based in Bishkek; accommodation needs to be confirmed.' },
       culture: { stops: 'Bishkek → Kochkor → Song-Kul → Bishkek', activity: 'Mountain-road transfers and walks by the lake; route depends on conditions.', lodging: 'Overnight at a yurt camp.' },
+      jyrgalan: { stops: 'Jyrgalan', activity: 'Hiking through the Jyrgalan valley.', lodging: 'To be confirmed' },
     },
   },
   ky: {
@@ -117,9 +122,18 @@ const routeDetails = {
       lake: { stops: 'Бишкек → түндүк жээк → Каракол → түштүк жээк → Бишкек', activity: 'Жай сейилдөө жана кооз жерлерге токтоп жол жүрүү.', lodging: 'Проживание түрү программага жана бюджетке жараша тандалат.' },
       mountain: { stops: 'Бишкек → Ала-Арча капчыгайы → Бишкек', activity: 'Жөө жүрүштөр; жолдордун татаалдыгы топтун даярдыгына жараша тандалат.', lodging: 'Бишкекте жайгашуу; түнөө шарттарын тактоо керек.' },
       culture: { stops: 'Бишкек → Кочкор → Соң-Көл → Бишкек', activity: 'Тоолуу жолдордо жүрүү жана көл жээгинде сейилдөө; маршрут шартка жараша өзгөрөт.', lodging: 'Боз үй лагеринде түнөө.' },
+      jyrgalan: { stops: 'Жыргалан', activity: 'Жыргалан өрөөнүндө жөө жүрүштөр.', lodging: 'Тактоого муктаж' },
     },
   },
 };
+
+const routePrices = {
+  lake: 25000,
+  mountain: 18000,
+  culture: 22000,
+  jyrgalan: null,
+};
+let estimateUsdRate = null;
 
 const languageSelect = document.getElementById('language');
 const languageStyle = document.createElement('style');
@@ -155,17 +169,40 @@ function setTrailingText(element, value) {
   if (textNodes.length) textNodes[textNodes.length - 1].nodeValue = ` ${value}`;
 }
 
+function mergeEnglishFallback(language) {
+  if (language === 'en') return translations.en;
+  const merge = (fallback, override) => {
+    if (Array.isArray(fallback)) return Array.isArray(override) ? override.map((value, index) => value ?? fallback[index]) : fallback;
+    if (fallback && typeof fallback === 'object') {
+      const result = {};
+      Object.keys(fallback).forEach(key => {
+        result[key] = override && override[key] !== undefined
+          ? merge(fallback[key], override[key])
+          : fallback[key];
+      });
+      Object.keys(override || {}).forEach(key => { if (result[key] === undefined) result[key] = override[key]; });
+      return result;
+    }
+    return override ?? fallback;
+  };
+  return merge(translations.en, translations[language] || {});
+}
+
 function applyLanguage(language) {
-  const copy = translations[language] || translations.ru;
-  const routeIds = ['lake', 'mountain', 'culture'];
+  const copy = mergeEnglishFallback(language);
+  const routeIds = ['lake', 'mountain', 'culture', 'jyrgalan'];
   document.documentElement.lang = language;
   document.title = copy.title;
   document.querySelector('meta[name="description"]').content = copy.description;
   document.querySelector('.logo').setAttribute('aria-label', copy.home);
   document.querySelector('.menu').setAttribute('aria-label', copy.menu);
   languageSelect.setAttribute('aria-label', copy.languageLabel);
-  document.querySelectorAll('nav a').forEach((el, index) => { el.textContent = copy.nav[index]; });
-  setLeadingText(document.querySelector('header>.outline'), copy.nav[4]);
+  const navLinks = ['/', '/tours', '/about', '/partners', '/experiences', '/contacts'];
+  document.querySelectorAll('nav a').forEach((el, index) => {
+    el.textContent = copy.nav[index];
+    el.setAttribute('href', navLinks[index]);
+  });
+  setLeadingText(document.querySelector('header>.outline'), copy.nav[6]);
 
   const hero = copy.hero;
   document.querySelector('.hero .eyebrow').textContent = hero[0];
@@ -191,6 +228,9 @@ function applyLanguage(language) {
     card.querySelector('.card-body>p').textContent = route.description;
     card.querySelector('.card-foot>span').textContent = route.season;
     card.querySelector('[data-tour]').setAttribute('aria-label', route.aria);
+    const startPlace = route.start || 'Бишкек';
+    const startLabel = language === 'en' ? 'Starts in' : language === 'ky' ? 'Баштапкы пункт' : 'Старт';
+    card.querySelector('.tour-start').textContent = `${startLabel}: ${startPlace === 'Бишкек' && language === 'en' ? 'Bishkek' : startPlace === 'Бишкек' && language === 'ky' ? 'Бишкек' : startPlace}`;
   });
   document.querySelector('.note').textContent = copy.routeNote;
 
@@ -208,12 +248,29 @@ function applyLanguage(language) {
   document.querySelector('.planning>div>p').textContent = planning.intro[2];
   document.querySelector('.planning>div>p+ p').textContent = planning.intro[3];
   document.querySelector('label[for="name"]').textContent = planning.name;
+  document.querySelector('label[for="email"]').textContent = planning.email;
   document.querySelector('label[for="contact"]').textContent = planning.contact;
   document.querySelector('label[for="interest"]').textContent = planning.interest;
+  document.querySelector('label[for="travellers"]').textContent = planning.travellers;
+  document.querySelector('label[for="topic"]').textContent = planning.topic;
   document.querySelector('label[for="month"]').textContent = planning.month;
+  document.querySelector('label[for="message"]').textContent = planning.message;
   document.querySelector('#name').placeholder = planning.namePlaceholder;
   document.querySelector('#contact').placeholder = planning.contactPlaceholder;
-  document.querySelectorAll('#interest option').forEach((el, index) => { el.textContent = planning.interests[index]; });
+  document.querySelector('#email').placeholder = 'name@example.com';
+  document.querySelector('#message').placeholder = language === 'en'
+    ? 'Tell us your preferences'
+    : language === 'ky'
+      ? 'Сиздин каалоолоруңузду айтып бериңиз'
+      : 'Расскажите о пожеланиях';
+  const noTourText = language === 'en' ? 'No tour selected' : language === 'ky' ? 'Саякат тандалган жок' : 'Тур не выбран';
+  const topicTexts = language === 'en'
+    ? ['Tour', 'Partnership', 'Experience', 'Other question']
+    : language === 'ky'
+      ? ['Саякат', 'Өнөктөштүк', 'Көз карандылык', 'Башка суроо']
+      : ['Тур', 'Партнёрство', 'Впечатление', 'Другой вопрос'];
+  document.querySelectorAll('#interest option').forEach((el, index) => { el.textContent = index === 0 ? noTourText : planning.interests[index - 1]; });
+  document.querySelectorAll('#topic option').forEach((el, index) => { el.textContent = topicTexts[index]; });
   document.querySelectorAll('#month option').forEach((el, index) => { el.textContent = planning.months[index]; });
   setTrailingText(document.querySelector('label[for="consent"]'), planning.consent);
   setLeadingText(document.querySelector('#planner .btn'), planning.submit);
@@ -235,7 +292,7 @@ function applyLanguage(language) {
         companyText: ['Routes are planned around seasonal conditions and the pace of your group.', 'Local guides and coordinators know the roads and route-specific conditions.', 'Licenses and registration documents are available on request before a contract is signed.', 'Insurance is arranged separately. Services, payment and cancellation terms are set out in the contract.'],
         contact: 'Contact', phone: 'Phone: +996 502 707 232', whatsapp: 'WhatsApp: message us', telegram: 'Telegram: @AlaTooTourBot',
         hoursTitle: 'Office hours', hours: 'Mon–Fri: 09:00–18:00<br>Sat: 10:00–14:00<br>Sun: closed',
-        places: 'Availability by request', dates: 'Availability to confirm'
+        places: 'Availability by request', dates: 'Availability to confirm', requestPrice: 'Price on request', noTour: 'No tour selected', topics: ['Tour', 'Partnership', 'Experience', 'Other question'], perLabel: 'Starting price per person', totalLabel: 'Estimated total in USD', noTourEstimate: '—', start: 'Starts in', resultCount: 'Showing {visible} of {total} tours', noResults: 'No tours match this filter.', partnerTitle: 'Build a route together', experienceTitle: 'What stays with you', partnerEyebrow: 'For partners', partnerCards: [['Guest houses','Accommodation and joint programs for traveler groups.'],['Yurt camps','Seasonal stays, hospitality programs and local activities.'],['Guides and drivers','Safe routes and tailored programs for individual guests.'],['Become a partner','Tell us about your service and partnership options.']], partnerButton: 'Propose partnership', experienceEyebrow: 'Experiences', experienceCards: [['Horse riding','Quiet valley rides and a first look at riding traditions.'],['Yurt stay','An overnight on the jailoo with a warm welcome and starry sky.'],['Local cuisine','Beshbarmak, tea and seasonal products around a shared table.'],['Trekking','Routes of different difficulty to lakes, passes and mountain valleys.']], experienceButton: 'Ask about this experience'
       }
     : language === 'ky'
     ? {
@@ -245,7 +302,7 @@ function applyLanguage(language) {
         companyText: ['Маршруттар мезгилге, топтун даярдыгына жана кызыкчылыгына жараша пландаштырылат.', 'Жергиликтүү гиддер жана уюштуруучулар жолдорду жана маршрут шарттарын жакшы билет.', 'Лицензия жана каттоо документтери келишимге чейин суроо боюнча берилет.', 'Медициналык страховка өзүнчө талкууланат. Кызматтар, төлөм жана жокко чыгаруу договордо көрсөтүлөт.'],
         contact: 'Байланыш', phone: 'Телефон: +996 502 707 232', whatsapp: 'WhatsApp: жазуу', telegram: 'Telegram: @AlaTooTourBot',
         hoursTitle: 'Иштөө убактысы', hours: 'Дш–Жм: 09:00–18:00<br>Ишемби: 10:00–14:00<br>Жекшемби: дем алыш',
-        places: 'Орундарды сурашат', dates: 'Орундарды тактоо керек'
+        places: 'Орундарды сурашат', dates: 'Орундарды тактоо керек', requestPrice: 'Баасы суроо-талап боюнча', noTour: 'Саякат тандалган жок', topics: ['Саякат', 'Өнөктөштүк', 'Көз карандылык', 'Башка суроо'], perLabel: 'Бир адам үчүн баштапкы баа', totalLabel: 'USD менен болжолдуу сумма', noTourEstimate: '—', start: 'Баштапкы пункт', resultCount: '{visible} / {total} сапар көрсөтүлдү', noResults: 'Бул фильтрге дал келген маршрут табылган жок.', partnerTitle: 'Маршрутту чогуу түзөлү', experienceTitle: 'Сиз менен кала турган таасирлер', partnerEyebrow: 'Өнөктөштөргө', partnerCards: [['Конокуйлар','Жолдоочулар үчүн жайгашуу жана жалпы программалар.'],['Боз үй лагерьлери','Мезгилдик жөөкөрүү жана жергиликтүү иш-чаралар.'],['Гиддер жана айдоочулар','Коопсуз маршруттар жана жекече коноктор үчүн программалар.'],['Өнөктөш болуу','Кызматыңызды жана кызматташуу мүмкүнчүлүктөрүн айтып бериңиз.']], partnerButton: 'Кызматташуу сунуштоо', experienceEyebrow: 'Көз карандылыктар', experienceCards: [['Ат менен сейилдөө','Өрөөндөрдө атка ынгайлуу жол жана атчылык салттары.'],['Боз үйдө түнөө','Жайлоо аялдамасы, жылы каршылык жана жылдыздуу асман.'],['Жергиликтүү тамак','Бешбармак, чай жана жалпы столдогу мезгил тамактары.'],['Треккинг','Көлгө, ашууга жана тоо өрөөндөрүнө ар түрдүү кыйынчылыктагы маршруттар.']], experienceButton: 'Көз карандылыкты тактоо'
       }
     : {
         departuresEyebrow: 'Групповые выезды', departuresTitle: 'Ближайшие наборы', departuresButton: 'Запросить дату ↗',
@@ -254,25 +311,110 @@ function applyLanguage(language) {
         companyText: ['Маршруты создаются по сезонным условиям с учётом подготовки, времени и интересов группы.', 'Локальные гиды и организаторы знают дороги и природные особенности маршрута.', 'Лицензии и регистрационные документы предоставляем по запросу до заключения договора.', 'Расходы на медстраховку обсуждаются отдельно. Условия услуги, оплата и отмена фиксируются договором.'],
         contact: 'Связаться', phone: 'Телефон: +996 502 707 232', whatsapp: 'WhatsApp: написать', telegram: 'Telegram: @AlaTooTourBot',
         hoursTitle: 'Рабочие часы', hours: 'Пн–Пт: 09:00–18:00<br>Сб: 10:00–14:00<br>Вс: выходной',
-        places: 'места по запросу', dates: 'места уточняются'
+        places: 'места по запросу', dates: 'места уточняются', requestPrice: 'Цена по запросу', noTour: 'Тур не выбран', topics: ['Тур', 'Партнёрство', 'Впечатление', 'Другой вопрос'], perLabel: 'Цена от за человека', totalLabel: 'Ориентировочная сумма в USD', noTourEstimate: '—', start: 'Старт', resultCount: 'Показано {visible} из {total} маршрутов', noResults: 'Маршруты по этому фильтру не найдены.', partnerTitle: 'Создадим маршрут вместе', experienceTitle: 'То, что останется с вами', partnerEyebrow: 'Для партнёров', partnerCards: [['Гостевые дома','Размещение и совместные программы для групп путешественников.'],['Юрточные лагеря','Сезонные заезды, программы гостеприимства и локальные активности.'],['Гиды и водители','Безопасные маршруты и программы для индивидуальных гостей.'],['Стать партнёром','Расскажите о своём сервисе и возможностях сотрудничества.']], partnerButton: 'Предложить сотрудничество', experienceEyebrow: 'Впечатления', experienceCards: [['Конные прогулки','Спокойные выезды по долинам и знакомство с традициями верховой езды.'],['Проживание в юрте','Ночь на жайлоо с теплою встречей и видом на звёздное небо.'],['Местная кухня','Бешбармак, чай и сезонные продукты за общим столом.'],['Трекинг','Маршруты разной сложности к озёрам, перевалам и горным долинам.']], experienceButton: 'Уточнить впечатление'
       };
   document.querySelector('.departures .eyebrow').textContent = extraCopy.departuresEyebrow;
   document.querySelector('.departures h2').textContent = extraCopy.departuresTitle;
   document.querySelector('.departures .outline').textContent = extraCopy.departuresButton;
   document.querySelectorAll('.availability').forEach(el => el.textContent = extraCopy.availability);
   document.querySelectorAll('.tour-pricing span:last-child strong').forEach(el => el.textContent = extraCopy.places);
+  const jyrgalanCard = document.querySelector('[data-tour="jyrgalan"]')?.closest('.card');
+  if (jyrgalanCard) {
+    jyrgalanCard.querySelector('.tour-pricing strong').textContent = extraCopy.requestPrice;
+  }
   document.querySelector('.company .eyebrow').textContent = extraCopy.companyEyebrow;
   document.querySelector('.company h2').textContent = extraCopy.companyTitle;
   document.querySelectorAll('.company-card').forEach((el, index) => { el.querySelector('b').textContent = extraCopy.companyLabels[index]; el.querySelector('p').textContent = extraCopy.companyText[index]; });
   document.querySelector('.footer-contact strong').textContent = extraCopy.contact;
   document.querySelectorAll('.footer-contact a').forEach((el, index) => { el.textContent = [extraCopy.phone, extraCopy.whatsapp, extraCopy.telegram][index]; });
   document.querySelector('.footer-hours').innerHTML = `<strong style="font-size:11px;text-transform:uppercase;letter-spacing:1.2px">${extraCopy.hoursTitle}</strong><br>${extraCopy.hours}`;
+  document.querySelector('.partners h2').textContent = translations[language].partnerTitle || extraCopy.partnerTitle;
+  document.querySelector('.experiences h2').textContent = translations[language].experienceTitle || extraCopy.experienceTitle;
+  document.querySelector('.partners>.eyebrow').textContent = extraCopy.partnerEyebrow;
+  document.querySelector('.experiences>.eyebrow').textContent = extraCopy.experienceEyebrow;
+  document.querySelectorAll('.partner-card').forEach((card,index)=>{const [title,text]=extraCopy.partnerCards[index];card.querySelector('b').textContent=title;card.querySelector('p').textContent=text});
+  document.querySelectorAll('.experience-card').forEach((card,index)=>{const [title,text]=extraCopy.experienceCards[index];card.querySelector('b').textContent=title;card.querySelector('p').textContent=text});
+  document.querySelector('.partnership-theme').textContent = `${extraCopy.partnerButton} ↗`;
+  document.querySelector('.experience-theme').textContent = `${extraCopy.experienceButton} ↗`;
+  document.querySelector('#estimatePerLabel').childNodes[0].nodeValue = `${extraCopy.perLabel} `;
+  document.querySelector('#estimateTotalLabel').childNodes[0].nodeValue = `${extraCopy.totalLabel} `;
+  document.querySelector('#noResults').textContent = extraCopy.noResults;
+  document.querySelector('#resultsCount').textContent = extraCopy.resultCount.replace('{visible}', document.querySelectorAll('.card:not([hidden])').length).replace('{total}', document.querySelectorAll('.card').length);
   document.querySelector('.close').setAttribute('aria-label', copy.dialog[0]);
   document.querySelector('#tourDialog>p[style]').textContent = copy.dialog[1];
   setLeadingText(document.getElementById('chooseTour'), copy.dialog[2]);
   languageSelect.value = language;
   try { localStorage.setItem('ala-too-language', language); } catch {}
 }
+
+function updateEstimate() {
+  const tour = document.getElementById('interest').value;
+  const travellers = Number(document.getElementById('travellers').value);
+  const perPerson = routePrices[tour];
+  if (tour === 'jyrgalan') {
+    const requestPrice = languageSelect.value === 'en' ? 'Price on request' : languageSelect.value === 'ky' ? 'Баасы суроо-талап боюнча' : 'Цена по запросу';
+    document.getElementById('estimatePerPerson').textContent = requestPrice;
+    document.getElementById('estimateTotal').textContent = '—';
+    return;
+  }
+  if (!perPerson || !Number.isInteger(travellers) || travellers < 1 || travellers > 20) {
+    document.getElementById('estimatePerPerson').textContent = '—';
+    document.getElementById('estimateTotal').textContent = '—';
+    return;
+  }
+  document.getElementById('estimatePerPerson').textContent = `${perPerson.toLocaleString('ru-RU')} сом`;
+  if (!estimateUsdRate) {
+    const unavailable = languageSelect.value === 'en'
+      ? 'USD estimate unavailable'
+      : languageSelect.value === 'ky'
+        ? 'USD болжолдуу баасы жеткиликтүү эмес'
+        : 'USD-оценка недоступна';
+    document.getElementById('estimateTotal').textContent = unavailable;
+    return;
+  }
+  const usdTotal = Math.round(perPerson * travellers / estimateUsdRate);
+  document.getElementById('estimatePerPerson').textContent = `${perPerson.toLocaleString('ru-RU')} сом`;
+  document.getElementById('estimateTotal').textContent = `≈ $${usdTotal.toLocaleString('en-US')} USD`;
+}
+
+document.getElementById('interest').addEventListener('change', updateEstimate);
+document.getElementById('travellers').addEventListener('input', updateEstimate);
+fetch('/api/site-config').then(response => response.ok ? response.json() : {}).then(config => {
+  const rate = Number(config.usdRate);
+  estimateUsdRate = Number.isFinite(rate) && rate > 0 ? rate : null;
+  updateEstimate();
+}).catch(() => updateEstimate());
+updateEstimate();
+
+document.querySelectorAll('.filter').forEach(button => {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    let visible = 0;
+    document.querySelectorAll('.card').forEach(card => {
+      const show = filter === 'all' || card.dataset.type === filter;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    const language = languageSelect.value;
+    const countCopy = language === 'en'
+      ? 'Showing {visible} of {total} tours'
+      : language === 'ky'
+        ? '{visible} / {total} сапар көрсөтүлдү'
+        : 'Показано {visible} из {total} маршрутов';
+    const total = document.querySelectorAll('.card').length;
+    document.getElementById('resultsCount').textContent = countCopy.replace('{visible}', visible).replace('{total}', total);
+    document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+  });
+});
+
+document.querySelectorAll('.partnership-theme').forEach(button => button.addEventListener('click', () => {
+  document.getElementById('topic').value = 'partner';
+  document.getElementById('plan').scrollIntoView({ behavior: 'smooth' });
+}));
+document.querySelectorAll('.experience-theme').forEach(button => button.addEventListener('click', () => {
+  document.getElementById('topic').value = 'experience';
+  document.getElementById('plan').scrollIntoView({ behavior: 'smooth' });
+}));
 
 document.querySelectorAll('[data-tour]').forEach(button => {
   button.onclick = () => {
@@ -282,6 +424,9 @@ document.querySelectorAll('[data-tour]').forEach(button => {
     const details = routeDetails[language];
     const routeDetail = details.routes[button.dataset.tour];
     document.getElementById('dialogTitle').textContent = route.title;
+    document.getElementById('interest').value = button.dataset.tour;
+    document.getElementById('topic').value = 'tour';
+    updateEstimate();
     document.getElementById('dialogText').textContent = route.detail;
     document.getElementById('stopsLabel').textContent = details.labels.stops;
     document.getElementById('routeStops').textContent = routeDetail.stops;
@@ -290,7 +435,9 @@ document.querySelectorAll('[data-tour]').forEach(button => {
     document.getElementById('lodgingLabel').textContent = details.labels.lodging;
     document.getElementById('routeLodging').textContent = routeDetail.lodging;
     document.getElementById('priceTitle').textContent = details.price.title;
-    document.getElementById('routePrice').textContent = details.price.value;
+    document.getElementById('routePrice').textContent = button.dataset.tour === 'jyrgalan'
+      ? translations[language].routes.jyrgalan.price
+      : details.price.value;
     document.getElementById('priceNote').textContent = details.price.note;
     document.getElementById('dialogDays').replaceChildren(...route.days.map(day => {
       const item = document.createElement('li');
@@ -307,8 +454,12 @@ document.getElementById('planner').onsubmit = async event => {
   const copy = translations[language];
   const planning = copy.planning;
   const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
   const contact = document.getElementById('contact').value.trim();
-  if (!name || !contact) return;
+  const travellers = Number(document.getElementById('travellers').value);
+  const topic = document.getElementById('topic').value;
+  const message = document.getElementById('message').value.trim();
+  if (!name || !email || !contact || !message || !Number.isInteger(travellers) || travellers < 1 || travellers > 20) return;
 
   const planner = document.getElementById('planner');
   const submit = planner.querySelector('[type="submit"]');
@@ -329,7 +480,11 @@ document.getElementById('planner').onsubmit = async event => {
       body: JSON.stringify({
         name,
         contact,
+        email,
         interest,
+        travellers,
+        topic,
+        message,
         month: apiMonth,
         consent: document.getElementById('consent').checked,
         website: document.getElementById('website').value,
@@ -337,7 +492,8 @@ document.getElementById('planner').onsubmit = async event => {
     });
     if (!response.ok) throw new Error(planning.error);
 
-    const memo = `${name}, ${route.title}\n${planning.month}: ${planning.months[monthIndex]}\n\n${route.days.map((day, index) => `${index + 1}. ${day}`).join('\n')}\n\n${planning.memoNote}`;
+    const routeMemo = route ? `${route.title}\n` : '';
+    const memo = `${name}, ${route ? route.title : planning.interests[0]}\nEmail: ${email}\n${planning.travellers}: ${travellers}\n${planning.topic}: ${topic}\n${planning.month}: ${planning.months[monthIndex]}\n\n${message}\n\n${routeMemo}${planning.memoNote}`;
     result.textContent = `${name}, ${planning.success}`;
     download.classList.remove('hidden');
     download.onclick = () => {
@@ -361,4 +517,41 @@ try {
   const savedLanguage = localStorage.getItem('ala-too-language');
   if (savedLanguage && translations[savedLanguage]) initialLanguage = savedLanguage;
 } catch {}
-applyLanguage(initialLanguage);
+async function hydrateSavedContent() {
+  try {
+    const response = await fetch('/api/admin-content', { cache: 'no-store' });
+    if (!response.ok) return;
+    const saved = await response.json();
+    Object.keys(translations).forEach(language => {
+      const override = saved && saved[language];
+      if (!override) return;
+      if (override.title) translations[language].title = override.title;
+      if (override.description) translations[language].description = override.description;
+      if (override.partnerTitle) translations[language].partnerTitle = override.partnerTitle;
+      if (override.experienceTitle) translations[language].experienceTitle = override.experienceTitle;
+      if (override.planningTitle) translations[language].planning.intro[1] = override.planningTitle;
+    });
+  } catch {}
+}
+
+hydrateSavedContent().finally(() => applyLanguage(initialLanguage));
+
+const routeFromPath = {
+  '/tours': 'tours',
+  '/about': 'about',
+  '/partners': 'partners',
+  '/experiences': 'experiences',
+  '/contacts': 'contacts',
+};
+const routePage = routeFromPath[window.location.pathname] || '';
+if (routePage) {
+  document.body.dataset.page = routePage;
+  if (routePage === 'contacts') {
+    document.getElementById('plan').scrollIntoView({ behavior: 'auto' });
+  } else {
+    window.setTimeout(() => {
+      const selector = routePage === 'tours' ? '#tours' : routePage === 'about' ? '#about' : `#${routePage}`;
+      document.querySelector(selector)?.scrollIntoView({ behavior: 'auto' });
+    }, 0);
+  }
+}

@@ -1,3 +1,11 @@
 {
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/tours", "destination": "/" },
+    { "source": "/about", "destination": "/" },
+    { "source": "/partners", "destination": "/" },
+    { "source": "/experiences", "destination": "/" },
+    { "source": "/contacts", "destination": "/" },
+    { "source": "/admin", "destination": "/admin.html" }
+  ]
 }
