@@ -5,7 +5,7 @@ const translations = {
     description: 'Откройте Кыргызстан: путешествия к Иссык-Кулю, Сон-Кулю и вершинам Тянь-Шаня.',
     home: 'ALA TOO — главная',
     menu: 'Открыть меню',
-    nav: ['Наши маршруты', 'О Кыргызстане', 'Полезно знать', 'Спланировать поездку ↗'],
+    nav: ['Наши маршруты', 'Даты туров', 'О нас', 'Полезно знать', 'Спланировать поездку ↗'],
     hero: ['Там, где начинается свобода', 'Кыргызстан.<br>Ближе к горам.<br><em>Ближе к себе.</em>', 'Тропы Тянь-Шаня, тишина высокогорных озёр и тепло кочевого гостеприимства. Найдите своё путешествие.', 'Открыть маршруты', 'Центральная Азия · Кыргызстан', 'Впечатления, которые останутся с вами', 'Листайте, чтобы почувствовать ↓'],
     strip: ['Горы и неторопливые дороги', 'Знакомство с культурой', 'Маршруты в своём ритме', 'От озёр до перевалов'],
     toursIntro: ['Выберите своё приключение', 'У каждого пути —<br>своя история', 'Первые шаги в горах или неделя вдали от суеты — начните с того, что вам близко.'],
@@ -35,7 +35,7 @@ const translations = {
     description: 'Discover Kyrgyzstan: travel to Issyk-Kul, Song-Kul and the peaks of the Tian Shan.',
     home: 'ALA TOO — home',
     menu: 'Open menu',
-    nav: ['Our routes', 'About Kyrgyzstan', 'Travel tips', 'Plan your trip ↗'],
+    nav: ['Our routes', 'Tour dates', 'About us', 'Travel tips', 'Plan your trip ↗'],
     hero: ['Where freedom begins', 'Kyrgyzstan.<br>Closer to the mountains.<br><em>Closer to yourself.</em>', 'Tian Shan trails, quiet alpine lakes and the warmth of nomadic hospitality. Find a journey of your own.', 'Explore routes', 'Central Asia · Kyrgyzstan', 'Memories that stay with you', 'Scroll to explore ↓'],
     strip: ['Mountains and unhurried roads', 'A glimpse of local culture', 'Journeys at your own pace', 'From lakes to mountain passes'],
     toursIntro: ['Choose your adventure', 'Every path has<br>a story', 'From your first mountain walk to a week away from the crowds, start with what feels right.'],
@@ -65,7 +65,7 @@ const translations = {
     description: 'Кыргызстанды ачыңыз: Ысык-Көлгө, Соң-Көлгө жана Тянь-Шандын чокуларына саякаттаңыз.',
     home: 'ALA TOO — башкы бет',
     menu: 'Менюну ачуу',
-    nav: ['Маршруттар', 'Кыргызстан жөнүндө', 'Пайдалуу маалымат', 'Саякатты пландоо ↗'],
+    nav: ['Маршруттар', 'Саякат күндөрү', 'Биз жөнүндө', 'Пайдалуу маалымат', 'Саякатты пландоо ↗'],
     hero: ['Эркиндик башталган жер', 'Кыргызстан.<br>Тоолорго жакын.<br><em>Өзүңүзгө жакын.</em>', 'Тянь-Шандын жолдору, бийик тоолуу көлдөрдүн тынчтыгы жана көчмөн меймандостугу. Өзүңүзгө ылайык саякатты табыңыз.', 'Маршруттарды көрүү', 'Борбордук Азия · Кыргызстан', 'Эсте кала турган көз ирмемдер', 'Улантуу үчүн ылдый жылдырыңыз ↓'],
     strip: ['Тоолор жана жай жолдор', 'Маданият менен таанышуу', 'Өз ыргагыңыздагы маршруттар', 'Көлдөрдөн ашууларга чейин'],
     toursIntro: ['Өзүңүзгө ылайык саякатты тандаңыз', 'Ар бир жолдун<br>өз баяны бар', 'Тоодогу алгачкы сейилден тартып, бир жумалык сапарга чейин — өзүңүзгө жакынынан баштаңыз.'],
@@ -165,7 +165,7 @@ function applyLanguage(language) {
   document.querySelector('.menu').setAttribute('aria-label', copy.menu);
   languageSelect.setAttribute('aria-label', copy.languageLabel);
   document.querySelectorAll('nav a').forEach((el, index) => { el.textContent = copy.nav[index]; });
-  setLeadingText(document.querySelector('header>.outline'), copy.nav[3]);
+  setLeadingText(document.querySelector('header>.outline'), copy.nav[4]);
 
   const hero = copy.hero;
   document.querySelector('.hero .eyebrow').textContent = hero[0];
@@ -227,6 +227,46 @@ function applyLanguage(language) {
   });
   document.querySelector('footer p').innerHTML = copy.footer[0];
   document.querySelector('footer .outline').textContent = copy.footer[1];
+  const extraCopy = language === 'en'
+    ? {
+        departuresEyebrow: 'Small group departures', departuresTitle: 'Upcoming groups', departuresButton: 'Request dates ↗',
+        availability: 'Availability to confirm', companyEyebrow: 'About us', companyTitle: 'Travel with clear terms',
+        companyLabels: ['Experience', 'Guides', 'Documents', 'Insurance & guarantees'],
+        companyText: ['Routes are planned around seasonal conditions and the pace of your group.', 'Local guides and coordinators know the roads and route-specific conditions.', 'Licenses and registration documents are available on request before a contract is signed.', 'Insurance is arranged separately. Services, payment and cancellation terms are set out in the contract.'],
+        contact: 'Contact', phone: 'Phone: +996 502 707 232', whatsapp: 'WhatsApp: message us', telegram: 'Telegram: @AlaTooTourBot',
+        hoursTitle: 'Office hours', hours: 'Mon–Fri: 09:00–18:00<br>Sat: 10:00–14:00<br>Sun: closed',
+        places: 'Availability by request', dates: 'Availability to confirm'
+      }
+    : language === 'ky'
+    ? {
+        departuresEyebrow: 'Топтук сапарлар', departuresTitle: 'Жакынкы топтор', departuresButton: 'Күндөрдү сурашуу ↗',
+        availability: 'Орундарды тактоо керек', companyEyebrow: 'Биз жөнүндө', companyTitle: 'Түшүнүктүү шарттар менен саякат',
+        companyLabels: ['Тажрыйба', 'Гиддер', 'Документтер', 'Страхование жана кепилдиктер'],
+        companyText: ['Маршруттар мезгилге, топтун даярдыгына жана кызыкчылыгына жараша пландаштырылат.', 'Жергиликтүү гиддер жана уюштуруучулар жолдорду жана маршрут шарттарын жакшы билет.', 'Лицензия жана каттоо документтери келишимге чейин суроо боюнча берилет.', 'Медициналык страховка өзүнчө талкууланат. Кызматтар, төлөм жана жокко чыгаруу договордо көрсөтүлөт.'],
+        contact: 'Байланыш', phone: 'Телефон: +996 502 707 232', whatsapp: 'WhatsApp: жазуу', telegram: 'Telegram: @AlaTooTourBot',
+        hoursTitle: 'Иштөө убактысы', hours: 'Дш–Жм: 09:00–18:00<br>Ишемби: 10:00–14:00<br>Жекшемби: дем алыш',
+        places: 'Орундарды сурашат', dates: 'Орундарды тактоо керек'
+      }
+    : {
+        departuresEyebrow: 'Групповые выезды', departuresTitle: 'Ближайшие наборы', departuresButton: 'Запросить дату ↗',
+        availability: 'места уточняются', companyEyebrow: 'О нас', companyTitle: 'Путешествие с понятными правилами',
+        companyLabels: ['Опыт', 'Гиды', 'Документы', 'Страхование и гарантии'],
+        companyText: ['Маршруты создаются по сезонным условиям с учётом подготовки, времени и интересов группы.', 'Локальные гиды и организаторы знают дороги и природные особенности маршрута.', 'Лицензии и регистрационные документы предоставляем по запросу до заключения договора.', 'Расходы на медстраховку обсуждаются отдельно. Условия услуги, оплата и отмена фиксируются договором.'],
+        contact: 'Связаться', phone: 'Телефон: +996 502 707 232', whatsapp: 'WhatsApp: написать', telegram: 'Telegram: @AlaTooTourBot',
+        hoursTitle: 'Рабочие часы', hours: 'Пн–Пт: 09:00–18:00<br>Сб: 10:00–14:00<br>Вс: выходной',
+        places: 'места по запросу', dates: 'места уточняются'
+      };
+  document.querySelector('.departures .eyebrow').textContent = extraCopy.departuresEyebrow;
+  document.querySelector('.departures h2').textContent = extraCopy.departuresTitle;
+  document.querySelector('.departures .outline').textContent = extraCopy.departuresButton;
+  document.querySelectorAll('.availability').forEach(el => el.textContent = extraCopy.availability);
+  document.querySelectorAll('.tour-pricing span:last-child strong').forEach(el => el.textContent = extraCopy.places);
+  document.querySelector('.company .eyebrow').textContent = extraCopy.companyEyebrow;
+  document.querySelector('.company h2').textContent = extraCopy.companyTitle;
+  document.querySelectorAll('.company-card').forEach((el, index) => { el.querySelector('b').textContent = extraCopy.companyLabels[index]; el.querySelector('p').textContent = extraCopy.companyText[index]; });
+  document.querySelector('.footer-contact strong').textContent = extraCopy.contact;
+  document.querySelectorAll('.footer-contact a').forEach((el, index) => { el.textContent = [extraCopy.phone, extraCopy.whatsapp, extraCopy.telegram][index]; });
+  document.querySelector('.footer-hours').innerHTML = `<strong style="font-size:11px;text-transform:uppercase;letter-spacing:1.2px">${extraCopy.hoursTitle}</strong><br>${extraCopy.hours}`;
   document.querySelector('.close').setAttribute('aria-label', copy.dialog[0]);
   document.querySelector('#tourDialog>p[style]').textContent = copy.dialog[1];
   setLeadingText(document.getElementById('chooseTour'), copy.dialog[2]);
