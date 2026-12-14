@@ -1,3 +1,7 @@
+const crypto = require('crypto');
+const storage = require('./admin/storage');
+const { getCustomer } = require('./account/auth');
+
 const interests = {
   lake: 'Вокруг Иссык-Куля',
   mountain: 'Тропами Ала-Арчи',
@@ -47,8 +51,8 @@ module.exports = async function handler(req, res) {
   const body = req.body && typeof req.body === 'object' ? req.body : {};
   if (clean(body.website, 200)) return res.status(200).json({ ok: true });
 
-  const name = clean(body.name, 80);
-  const email = clean(body.email, 120);
+  let name = clean(body.name, 80);
+  let email = clean(body.email, 120);
   const contact = clean(body.contact, 100);
   const travellers = Number(body.travellers);
   const topic = clean(body.topic, 20);
@@ -64,18 +68,95 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Проверьте заполнение формы.' });
   }
 
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) {
-    return res.status(500).json({ error: 'Отправка заявок временно недоступна.' });
-  }
-
   const topicLabels = {
     tour: 'Тур',
     partner: 'Партнёрство',
     experience: 'Впечатление',
     other: 'Другой вопрос',
   };
+
+  const customer = getCustomer(req);
+  if (customer?.id) {
+    try {
+      const account = await storage.read(`ALATOO:customer:${customer.id}`);
+      if (account.value) {
+        if (account.value.name) name = clean(account.value.name, 80);
+        if (account.value.email) email = clean(account.value.email, 120);
+      }
+    } catch {}
+  }
+  const idempotencyKey = clean(body.idempotencyKey, 100);
+  const leadId = crypto.randomUUID();
+  const idempotencyStorageKey = idempotencyKey
+    ? `ALATOO:idempotency:${crypto.createHash('sha256').update(`${customer?.id || 'guest'}:${idempotencyKey}`).digest('hex')}`
+    : '';
+
+  let storageConfigured = false;
+  let stored = false;
+  let dedupeClaimed = false;
+  if (idempotencyKey) {
+    try {
+      const claim = await storage.writeIfAbsent(idempotencyStorageKey, { leadId });
+      if (claim.configured && !claim.created) {
+        const dedupe = await storage.read(idempotencyStorageKey);
+        const existingLeadId = dedupe.value?.leadId;
+        const existingLead = existingLeadId ? await storage.read(`ALATOO:lead:${existingLeadId}`) : { value: null };
+        return res.status(200).json({ ok: true, leadId: existingLeadId || null, duplicate: true, telegramSent: Boolean(existingLead.value?.telegramSent) });
+      }
+      dedupeClaimed = claim.configured && claim.created;
+    } catch {
+      return res.status(503).json({ error: 'Не удалось проверить повтор заявки. Попробуйте позже.' });
+    }
+  }
+
+  try {
+    const leadIndex = await storage.read('ALATOO:all-leads');
+    storageConfigured = leadIndex.configured;
+    if (storageConfigured) {
+      const allIds = Array.isArray(leadIndex.value) ? leadIndex.value : [];
+      const lead = {
+        id: leadId,
+        ownerId: customer?.id || null,
+        name,
+        email,
+        contact,
+        travellers,
+        topic,
+        topicLabel: topicLabels[topic],
+        interest: interest || null,
+        month,
+        message,
+        status: 'Получена',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        telegramSent: false,
+      };
+      await storage.write(`ALATOO:lead:${leadId}`, lead);
+      await storage.write('ALATOO:all-leads', [leadId, ...allIds.filter(id => id !== leadId)]);
+      if (customer?.id) {
+        const accountIndex = await storage.read(`ALATOO:customer-leads:${customer.id}`);
+        const accountIds = Array.isArray(accountIndex.value) ? accountIndex.value : [];
+        await storage.write(`ALATOO:customer-leads:${customer.id}`, [leadId, ...accountIds.filter(id => id !== leadId)]);
+      }
+      stored = true;
+    } else if (customer?.id) {
+      return res.status(503).json({ error: 'Хранилище заявок временно недоступно.' });
+    }
+  } catch {
+    if (dedupeClaimed) {
+      try { await storage.remove(idempotencyStorageKey); } catch {}
+    }
+    if (customer?.id) return res.status(503).json({ error: 'Хранилище заявок временно недоступно.' });
+  }
+
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) {
+    if (stored) {
+      return res.status(200).json({ ok: true, leadId, stored: true, telegramSent: false });
+    }
+    return res.status(500).json({ error: 'Отправка заявок временно недоступна.' });
+  }
 
   const text = [
     'Новая заявка с сайта ALA TOO',
@@ -97,11 +178,24 @@ module.exports = async function handler(req, res) {
     });
 
     if (!telegramResponse.ok) {
+      if (stored) {
+        return res.status(200).json({ ok: true, leadId, stored: true, telegramSent: false });
+      }
       return res.status(502).json({ error: 'Не удалось отправить заявку. Попробуйте позже.' });
     }
 
-    return res.status(200).json({ ok: true });
+    if (stored) {
+      try {
+        const lead = await storage.read(`ALATOO:lead:${leadId}`);
+        if (lead.value) await storage.write(`ALATOO:lead:${leadId}`, { ...lead.value, telegramSent: true });
+      } catch {}
+    }
+
+    return res.status(200).json({ ok: true, leadId, stored, telegramSent: true });
   } catch {
+    if (stored) {
+      return res.status(200).json({ ok: true, leadId, stored: true, telegramSent: false });
+    }
     return res.status(502).json({ error: 'Нет связи с Telegram. Попробуйте позже.' });
   }
 };

@@ -36,6 +36,18 @@ async function write(key, value) {
   return { configured: true };
 }
 
+async function writeIfAbsent(key, value) {
+  const config = persistence();
+  if (!config.url || !config.token) return { configured: false, created: false };
+  const response = await fetch(`${config.url.replace(/\/$/, '')}/set/${encodeURIComponent(key)}/${encodeURIComponent(JSON.stringify(value))}?NX`, {
+    method: 'POST',
+    headers: headers(config.token),
+  });
+  if (!response.ok) throw new Error('Storage conditional write failed');
+  const payload = await response.json();
+  return { configured: true, created: payload.result === 'OK' };
+}
+
 async function remove(key) {
   const config = persistence();
   if (!config.url || !config.token) return { configured: false };
@@ -47,4 +59,4 @@ async function remove(key) {
   return { configured: true };
 }
 
-module.exports = { read, write, remove, persistence };
+module.exports = { read, write, writeIfAbsent, remove, persistence };

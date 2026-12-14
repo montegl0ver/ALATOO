@@ -6,6 +6,7 @@
     { "source": "/partners", "destination": "/" },
     { "source": "/experiences", "destination": "/" },
     { "source": "/contacts", "destination": "/" },
+    { "source": "/account", "destination": "/account.html" },
     { "source": "/admin", "destination": "/admin.html" }
   ]
 }

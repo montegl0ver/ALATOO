@@ -198,7 +198,8 @@ function applyLanguage(language) {
   document.querySelector('.menu').setAttribute('aria-label', copy.menu);
   languageSelect.setAttribute('aria-label', copy.languageLabel);
   const navLinks = ['/', '/tours', '/about', '/partners', '/experiences', '/contacts'];
-  document.querySelectorAll('nav a').forEach((el, index) => {
+  document.querySelector('.account-link').textContent = language === 'en' ? 'Client account' : language === 'ky' ? 'Жеке кабинет' : 'Личный кабинет';
+  document.querySelectorAll('nav a:not(.account-link)').forEach((el, index) => {
     el.textContent = copy.nav[index];
     el.setAttribute('href', navLinks[index]);
   });
@@ -448,6 +449,7 @@ document.querySelectorAll('[data-tour]').forEach(button => {
   };
 });
 
+let clientRequestId = '';
 document.getElementById('planner').onsubmit = async event => {
   event.preventDefault();
   const language = languageSelect.value;
@@ -488,9 +490,11 @@ document.getElementById('planner').onsubmit = async event => {
         month: apiMonth,
         consent: document.getElementById('consent').checked,
         website: document.getElementById('website').value,
+        idempotencyKey: clientRequestId || (clientRequestId = crypto.randomUUID()),
       }),
     });
     if (!response.ok) throw new Error(planning.error);
+    clientRequestId = '';
 
     const routeMemo = route ? `${route.title}\n` : '';
     const memo = `${name}, ${route ? route.title : planning.interests[0]}\nEmail: ${email}\n${planning.travellers}: ${travellers}\n${planning.topic}: ${topic}\n${planning.month}: ${planning.months[monthIndex]}\n\n${message}\n\n${routeMemo}${planning.memoNote}`;
@@ -534,7 +538,21 @@ async function hydrateSavedContent() {
   } catch {}
 }
 
-hydrateSavedContent().finally(() => applyLanguage(initialLanguage));
+async function hydrateAccountProfile() {
+  try {
+    const response = await fetch('/api/account/me', { cache: 'no-store' });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (data.account) {
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      if (!name.value) name.value = data.account.name;
+      if (!email.value) email.value = data.account.email;
+    }
+  } catch {}
+}
+
+hydrateSavedContent().finally(() => { applyLanguage(initialLanguage); hydrateAccountProfile(); });
 
 const routeFromPath = {
   '/tours': 'tours',
