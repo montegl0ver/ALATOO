@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALATOO API — Swagger UI</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.32.0/swagger-ui.css">
+</head>
+<body>
+  <main id="swagger-ui"><a href="/swagger/openapi.json">Спецификация ALATOO API</a></main>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.32.0/swagger-ui-bundle.js"></script>
+  <script>
+    SwaggerUIBundle({
+      dom_id: '#swagger-ui',
+      url: '/swagger/openapi.json',
+      validatorUrl: null,
+      deepLinking: true,
+      docExpansion: 'list'
+    });
+  </script>
+</body>
+</html>
