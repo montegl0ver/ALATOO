@@ -154,7 +154,7 @@ header nav a:hover,header nav a:focus-visible,.hero-bottom a:hover,.hero-bottom 
 .faq summary:hover,.faq summary:focus-visible{color:var(--orange)}
 .hero h1 em{transition:color .2s ease}
 .hero h1 em:hover{color:#fff}
-@media(max-width:980px){header nav{display:none;position:absolute;top:75px;left:0;right:0;padding:25px;background:var(--paper);z-index:5;flex-direction:column}header nav.open{display:flex}header>.outline{display:none}.menu{display:block!important;background:transparent;border:0;font-size:24px;color:var(--ink)}}
+@media(max-width:100rem){header .contact-bar{display:none}header .logo{margin-right:auto}header nav{display:none;position:absolute;top:100%;max-height:70vh;overflow-y:auto;left:0;right:0;padding:25px;background:var(--paper);z-index:5;flex-direction:column}header nav.open{display:flex}header>.outline{display:none}.menu{display:block!important;background:transparent;border:0;font-size:24px;color:var(--ink)}}
 @media(max-width:600px){#tourDialog .route-facts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){header nav a,.hero-bottom a,footer .outline,.card h3,.faq summary,.hero h1 em{transition:none}.card:hover h3,.card:focus-within h3{transform:none}}`;
 document.head.append(languageStyle);
