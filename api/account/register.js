@@ -1,6 +1,6 @@
 const crypto = require('crypto');
-const storage = require('../admin/storage');
-const { checkOrigin, hashPassword, setCustomerCookie } = require('./auth');
+const storage = require('../../lib/admin/storage');
+const { checkOrigin, hashPassword, setCustomerCookie } = require('../../lib/account/auth');
 
 function clean(value, maxLength) {
   return typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, maxLength) : '';

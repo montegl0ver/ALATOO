@@ -1,5 +1,5 @@
-const { requireProtected } = require('./auth');
-const storage = require('./storage');
+const { requireProtected } = require('../../lib/admin/auth');
+const storage = require('../../lib/admin/storage');
 
 const key = 'ALATOO:public-content:v1';
 

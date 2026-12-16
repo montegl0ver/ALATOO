@@ -1,5 +1,5 @@
-const { getCustomer, checkOrigin } = require('./auth');
-const { createState, storeState, callbackUrl } = require('./google-oauth');
+const { getCustomer, checkOrigin } = require('../../lib/account/auth');
+const { createState, storeState, callbackUrl } = require('../../lib/account/google-oauth');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {

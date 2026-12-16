@@ -1,5 +1,5 @@
-const storage = require('./storage');
-const { requireProtected } = require('./auth');
+const storage = require('../../lib/admin/storage');
+const { requireProtected } = require('../../lib/admin/auth');
 
 const statuses = new Set(['Получена', 'В работе', 'Подтверждена', 'Отклонена']);
 

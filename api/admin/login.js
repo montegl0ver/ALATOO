@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { checkOrigin, sessionCookie, clearSession, verifySession, timingSafeEqual, requireProtected, revokeSession } = require('./auth');
+const { checkOrigin, sessionCookie, clearSession, verifySession, timingSafeEqual, requireProtected, revokeSession } = require('../../lib/admin/auth');
 
 module.exports = async function handler(req, res) {
   if (!checkOrigin(req)) return res.status(403).json({ error: 'Недопустимый источник запроса.' });

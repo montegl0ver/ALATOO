@@ -1,7 +1,7 @@
 const crypto = require('crypto');
-const storage = require('../admin/storage');
-const { setCustomerCookie, getCustomer, isCustomerSessionRevoked } = require('./auth');
-const { parseState, consumeState, verifyGoogleIdToken, callbackUrl } = require('./google-oauth');
+const storage = require('../../lib/admin/storage');
+const { setCustomerCookie, getCustomer, isCustomerSessionRevoked } = require('../../lib/account/auth');
+const { parseState, consumeState, verifyGoogleIdToken, callbackUrl } = require('../../lib/account/google-oauth');
 
 function accountRedirect(res, result) {
   res.setHeader('Cache-Control', 'no-store');

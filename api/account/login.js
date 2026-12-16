@@ -1,5 +1,5 @@
-const storage = require('../admin/storage');
-const { checkOrigin, verifyPassword, setCustomerCookie } = require('./auth');
+const storage = require('../../lib/admin/storage');
+const { checkOrigin, verifyPassword, setCustomerCookie } = require('../../lib/account/auth');
 
 module.exports = async function handler(req, res) {
   if (!checkOrigin(req)) return res.status(403).json({ error: 'Недопустимый источник запроса.' });

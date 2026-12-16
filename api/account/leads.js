@@ -1,5 +1,5 @@
-const storage = require('../admin/storage');
-const { requireCustomer } = require('./auth');
+const storage = require('../../lib/admin/storage');
+const { requireCustomer } = require('../../lib/account/auth');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {

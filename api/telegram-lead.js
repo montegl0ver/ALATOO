@@ -1,6 +1,6 @@
 const crypto = require('crypto');
-const storage = require('./admin/storage');
-const { getCustomer } = require('./account/auth');
+const storage = require('../lib/admin/storage');
+const { getCustomer } = require('../lib/account/auth');
 
 const interests = {
   lake: 'Вокруг Иссык-Куля',

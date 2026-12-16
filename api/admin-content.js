@@ -1,4 +1,4 @@
-const storage = require('./admin/storage');
+const storage = require('../lib/admin/storage');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {
