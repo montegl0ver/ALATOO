@@ -1,6 +1,9 @@
 {
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/api/tours", "destination": "/api/admin-content?section=tours" },
+    { "source": "/api/admin/tours", "destination": "/api/admin/content?section=tour-list" },
+    { "source": "/api/admin/tours/:id", "destination": "/api/admin/content?section=tour-item&id=:id" },
     { "source": "/tours", "destination": "/" },
     { "source": "/about", "destination": "/" },
     { "source": "/partners", "destination": "/" },

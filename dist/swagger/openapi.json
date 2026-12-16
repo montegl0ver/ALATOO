@@ -1045,6 +1045,278 @@
           }
         }
       }
+    },
+    "/api/tours": {
+      "get": {
+        "tags": [
+          "Сайт"
+        ],
+        "summary": "Получить публичный каталог туров",
+        "responses": {
+          "200": {
+            "description": "Получить публичный каталог туров",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tours": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Tour"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/E502"
+          }
+        }
+      }
+    },
+    "/api/admin/tours": {
+      "get": {
+        "tags": [
+          "Администрирование"
+        ],
+        "summary": "Получить каталог для редактирования",
+        "responses": {
+          "200": {
+            "description": "Получить каталог для редактирования",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tours": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Tour"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "502": {
+            "$ref": "#/components/responses/E502"
+          }
+        },
+        "security": [
+          {
+            "admin": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Администрирование"
+        ],
+        "summary": "Создать тур",
+        "responses": {
+          "201": {
+            "description": "Создать тур",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "502": {
+            "$ref": "#/components/responses/E502"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          }
+        },
+        "security": [
+          {
+            "admin": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TourInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/tours/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Администрирование"
+        ],
+        "summary": "Получить тур",
+        "responses": {
+          "200": {
+            "description": "Получить тур",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tour"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "502": {
+            "$ref": "#/components/responses/E502"
+          }
+        },
+        "security": [
+          {
+            "admin": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Администрирование"
+        ],
+        "summary": "Обновить тур",
+        "responses": {
+          "200": {
+            "description": "Обновить тур",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "502": {
+            "$ref": "#/components/responses/E502"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "security": [
+          {
+            "admin": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TourInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Администрирование"
+        ],
+        "summary": "Удалить тур из каталога",
+        "responses": {
+          "204": {
+            "description": "Удалить тур из каталога"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "502": {
+            "$ref": "#/components/responses/E502"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "security": [
+          {
+            "admin": [],
+            "csrf": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -1109,6 +1381,57 @@
         "type": "object",
         "required": [
           "id",
+          "title",
+          "description",
+          "photo",
+          "category",
+          "price",
+          "days"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID существующего тура или tour-UUID для нового"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1200
+          },
+          "photo": {
+            "type": "string",
+            "description": "HTTPS URL или пустая строка"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "lake",
+              "mountain",
+              "culture"
+            ]
+          },
+          "days": {
+            "type": "array",
+            "maxItems": 90,
+            "items": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          },
+          "price": {
+            "type": "integer",
+            "minimum": 1,
+            "nullable": true,
+            "description": "Цена за человека в сомах. null — по запросу."
+          }
+        }
+      },
+      "TourInput": {
+        "type": "object",
+        "required": [
           "title",
           "description",
           "photo",

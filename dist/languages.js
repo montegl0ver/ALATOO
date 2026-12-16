@@ -576,11 +576,22 @@ async function hydrateAccountProfile() {
 }
 
 async function loadCatalog() {
-  const response = await fetch('/api/admin-content?section=tours', {cache: 'no-store'});
+  const response = await fetch('/api/tours', {cache: 'no-store'});
   if (!response.ok) return;
   const { tours } = await response.json();
   const container = document.querySelector('.cards');
   const template = container.querySelector('.card');
+  const ids = new Set(tours.map(tour => tour.id));
+  for (const card of container.querySelectorAll('.card')) {
+    const id = card.querySelector('[data-tour]').dataset.tour;
+    if (ids.has(id)) continue;
+    card.remove();
+    document.querySelector('#interest option[value="' + id + '"]')?.remove();
+    for (const heading of document.querySelectorAll('.departure h3')) {
+      if (heading.textContent === translations.ru.routes[id]?.title) heading.closest('.departure').remove();
+    }
+  }
+  document.getElementById('noResults').style.display = tours.length ? 'none' : 'block';
   for (const tour of tours) {
     const original = translations.ru.routes[tour.id];
     if (original) {
