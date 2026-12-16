@@ -52,7 +52,7 @@ module.exports = async function handler(req, res) {
   if (clean(body.website, 200)) return res.status(200).json({ ok: true });
 
   let name = clean(body.name, 80);
-  let email = clean(body.email, 120);
+  const email = clean(body.email, 120);
   const contact = clean(body.contact, 100);
   const travellers = Number(body.travellers);
   const topic = clean(body.topic, 20);
@@ -62,7 +62,10 @@ module.exports = async function handler(req, res) {
   const month = clean(body.month, 24);
 
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  if (!name || !validEmail || !contact || !consent || !message || !topics.has(topic) ||
+  const digits = contact.replace(/[^0-9]/g, '');
+  const validContact = /^@[A-Za-z0-9_]{1,32}$/.test(contact) ||
+    (/^\+?[0-9 ()-]+$/.test(contact) && digits.length >= 7 && digits.length <= 15);
+  if (!name || (!validEmail && !validContact) || (email && !validEmail) || !consent || !topics.has(topic) ||
     !Number.isInteger(travellers) || travellers < 1 || travellers > 20 ||
     (typeof body.interest === 'string' && body.interest && !interest) || !months.has(month)) {
     return res.status(400).json({ error: 'Проверьте заполнение формы.' });
@@ -81,7 +84,6 @@ module.exports = async function handler(req, res) {
       const account = await storage.read(`ALATOO:customer:${customer.id}`);
       if (account.value) {
         if (account.value.name) name = clean(account.value.name, 80);
-        if (account.value.email) email = clean(account.value.email, 120);
       }
     } catch {}
   }
@@ -161,14 +163,14 @@ module.exports = async function handler(req, res) {
   const text = [
     'Новая заявка с сайта ALA TOO',
     `Имя: ${name}`,
-    `Email: ${email}`,
-    `Контакт: ${contact}`,
+    email && `Email: ${email}`,
+    contact && `Контакт: ${contact}`,
     `Тур: ${interest || 'Не выбран'}`,
     `Путешественников: ${travellers}`,
     `Тема: ${topicLabels[topic]}`,
     `Период: ${month}`,
-    `Сообщение: ${message}`,
-  ].join('\n');
+    message && `Сообщение: ${message}`,
+  ].filter(Boolean).join('\n');
 
   try {
     const telegramResponse = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {

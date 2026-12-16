@@ -20,7 +20,7 @@ const translations = {
     story: ['Горный пейзаж', 'Больше природы. Больше настоящего.', 'Страна, которую чувствуешь', 'Здесь роскошь —<br>это пространство', 'Проснуться от света за полотном юрты. Разделить горячий чай после дороги. Остановиться у озера просто потому, что не хочется ехать дальше.', 'Кыргызстан приглашает замедлиться: пройти по горной тропе, познакомиться с традициями и увидеть, сколько разного может вместить одно путешествие.', 'Озёра, ущелья и открытые горизонты', 'Юрты, местная кухня и живые традиции', 'Время для открытий и для себя'],
     planning: {
       intro: ['Первый шаг к путешествию', 'Каким будет<br>ваш Кыргызстан?', 'Расскажите о формате и датах поездки. Мы подберём маршрут, программу и вариант размещения под вашу компанию.', 'Оставьте контакт для расчёта и уточнения программы. Заявка не является подтверждением бронирования.'],
-      name: 'Как к вам обращаться', email: 'Email', contact: 'Telegram или телефон', interest: 'Выберите тур', travellers: 'Число путешественников', topic: 'Тема заявки', month: 'Когда хотите поехать?', message: 'Сообщение', consent: 'Согласен(на) на передачу контакта организатору для ответа на заявку.',
+      name: 'Как к вам обращаться', email: 'Email', contact: 'Email, Telegram или телефон', interest: 'Выберите тур', travellers: 'Число путешественников', topic: 'Тема заявки', month: 'Когда хотите поехать?', message: 'Комментарий (необязательно)', consent: 'Согласен(на) на передачу контакта организатору для ответа на заявку.',
       namePlaceholder: 'Ваше имя', contactPlaceholder: '@username или +996...',
       interests: ['Вокруг Иссык-Куля', 'Тропами Ала-Арчи', 'Под небом Сон-Куля', 'Джыргалан'],
       months: ['Пока выбираю', 'Июнь', 'Июль', 'Август', 'Сентябрь'],
@@ -51,7 +51,7 @@ const translations = {
     story: ['Mountain landscape', 'More nature. More real.', 'A country you can feel', 'Here, luxury is<br>having space', 'Wake to light through a yurt wall. Share hot tea after the road. Stop by a lake simply because you do not want to leave yet.', 'Kyrgyzstan invites you to slow down: walk a mountain trail, meet local traditions and discover how much one journey can hold.', 'Lakes, gorges and open horizons', 'Yurts, local food and living traditions', 'Time to explore and time for yourself'],
     planning: {
       intro: ['The first step of your journey', 'What will<br>your Kyrgyzstan be?', 'Tell us the dates and format of your trip. We will tailor the route, itinerary and accommodation to your group.', 'Leave your contact for a quote and itinerary details. This request is not a booking confirmation.'],
-      name: 'What should we call you?', email: 'Email', contact: 'Telegram or phone', interest: 'Choose a tour', travellers: 'Number of travellers', topic: 'Request topic', month: 'When would you like to go?', message: 'Message', consent: 'I agree to share my contact details with the organizer so they can reply to my request.',
+      name: 'What should we call you?', email: 'Email', contact: 'Email, Telegram or phone', interest: 'Choose a tour', travellers: 'Number of travellers', topic: 'Request topic', month: 'When would you like to go?', message: 'Comment (optional)', consent: 'I agree to share my contact details with the organizer so they can reply to my request.',
       namePlaceholder: 'Your name', contactPlaceholder: '@username or phone number',
       interests: ['Around Issyk-Kul', 'Trails of Ala-Archa', 'Under the skies of Song-Kul', 'Jyrgalan'],
       months: ['Still deciding', 'June', 'July', 'August', 'September'],
@@ -82,7 +82,7 @@ const translations = {
     story: ['Тоолуу көрүнүш', 'Көбүрөөк жаратылыш. Көбүрөөк чыныгы сезим.', 'Жүрөккө жакын өлкө', 'Бул жерде байлык —<br>кең мейкиндик', 'Боз үйдүн түндүгүнөн түшкөн жарыкка ойгонуу. Жолдон кийин ысык чай ичүү. Көл жээгинде дагы калгыңыз келген үчүн токтоо.', 'Кыргызстан шашпай эс алууга чакырат: тоо жолу менен басып, салттар менен таанышып, бир саякатка канча таасир батарына күбө болуңуз.', 'Көлдөр, капчыгайлар жана кең мейкиндик', 'Боз үйлөр, жергиликтүү тамак жана салттар', 'Жаңы нерселерди көрүүгө жана өзүңүзгө убакыт'],
     planning: {
       intro: ['Саякатка алгачкы кадам', 'Сиздин Кыргызстаныңыз<br>кандай болот?', 'Сапардын форматын жана күндөрүн айткыла. Маршрут, программа жана түнөө вариантын топко ылайыкташтырабыз.', 'Баасын эсептеп, программаны тактоо үчүн байланыш маалыматыңызды калтырыңыз. Бул өтүнүч брондоо ырастоосу эмес.'],
-      name: 'Сизге кантип кайрылалы?', email: 'Email', contact: 'Telegram же телефон', interest: 'Саякатты тандаңыз', travellers: 'Саякатчылардын саны', topic: 'Өтүнүч темасы', month: 'Качан барууну каалайсыз?', message: 'Билдирүү', consent: 'Өтүнүчүмө жооп берүү үчүн байланыш маалыматымды уюштуруучуга берүүгө макулмун.',
+      name: 'Сизге кантип кайрылалы?', email: 'Email', contact: 'Email, Telegram же телефон', interest: 'Саякатты тандаңыз', travellers: 'Саякатчылардын саны', topic: 'Өтүнүч темасы', month: 'Качан барууну каалайсыз?', message: 'Комментарий (милдеттүү эмес)', consent: 'Өтүнүчүмө жооп берүү үчүн байланыш маалыматымды уюштуруучуга берүүгө макулмун.',
       namePlaceholder: 'Атыңыз', contactPlaceholder: '@username же телефон номери',
       interests: ['Ысык-Көл айланасы', 'Ала-Арча жолдору', 'Соң-Көл асманында', 'Жыргалан'],
       months: ['Азырынча тандай элекмин', 'Июнь', 'Июль', 'Август', 'Сентябрь'],
@@ -249,7 +249,6 @@ function applyLanguage(language) {
   document.querySelector('.planning>div>p').textContent = planning.intro[2];
   document.querySelector('.planning>div>p+ p').textContent = planning.intro[3];
   document.querySelector('label[for="name"]').textContent = planning.name;
-  document.querySelector('label[for="email"]').textContent = planning.email;
   document.querySelector('label[for="contact"]').textContent = planning.contact;
   document.querySelector('label[for="interest"]').textContent = planning.interest;
   document.querySelector('label[for="travellers"]').textContent = planning.travellers;
@@ -257,8 +256,7 @@ function applyLanguage(language) {
   document.querySelector('label[for="month"]').textContent = planning.month;
   document.querySelector('label[for="message"]').textContent = planning.message;
   document.querySelector('#name').placeholder = planning.namePlaceholder;
-  document.querySelector('#contact').placeholder = planning.contactPlaceholder;
-  document.querySelector('#email').placeholder = 'name@example.com';
+  document.querySelector('#contact').placeholder = 'name@example.com, @username, +996…';
   document.querySelector('#message').placeholder = language === 'en'
     ? 'Tell us your preferences'
     : language === 'ky'
@@ -425,9 +423,7 @@ document.querySelectorAll('[data-tour]').forEach(button => {
     const details = routeDetails[language];
     const routeDetail = details.routes[button.dataset.tour];
     document.getElementById('dialogTitle').textContent = route.title;
-    document.getElementById('interest').value = button.dataset.tour;
-    document.getElementById('topic').value = 'tour';
-    updateEstimate();
+
     document.getElementById('dialogText').textContent = route.detail;
     document.getElementById('stopsLabel').textContent = details.labels.stops;
     document.getElementById('routeStops').textContent = routeDetail.stops;
@@ -449,19 +445,37 @@ document.querySelectorAll('[data-tour]').forEach(button => {
   };
 });
 
+document.getElementById('chooseTour').onclick = () => {
+  document.getElementById('interest').value = selected;
+  document.getElementById('topic').value = 'tour';
+  clientRequestId = '';
+  updateEstimate();
+  dialog.close();
+  document.getElementById('plan').scrollIntoView({behavior: 'smooth'});
+};
+document.getElementById('contact').addEventListener('input', event => event.target.setCustomValidity(''));
 let clientRequestId = '';
+document.getElementById('planner').addEventListener('input', () => { clientRequestId = ''; });
 document.getElementById('planner').onsubmit = async event => {
   event.preventDefault();
   const language = languageSelect.value;
   const copy = translations[language];
   const planning = copy.planning;
   const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
   const contact = document.getElementById('contact').value.trim();
+  const isEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact);
+  const isTelegram = /^@[A-Za-z0-9_]{1,32}$/.test(contact);
+  const phoneDigits = contact.replace(/[^0-9]/g, '');
+  if (!isEmail && !isTelegram && !(/^\+?[0-9 ()-]+$/.test(contact) && phoneDigits.length >= 7 && phoneDigits.length <= 15)) {
+    const field = document.getElementById('contact');
+    field.setCustomValidity({ru:'Введите email, @имя в Telegram или номер телефона.', en:'Enter an email, Telegram @username or phone number.', ky:'Email, Telegram @аты же телефон номерин киргизиңиз.'}[language]);
+    field.reportValidity();
+    return;
+  }
   const travellers = Number(document.getElementById('travellers').value);
   const topic = document.getElementById('topic').value;
   const message = document.getElementById('message').value.trim();
-  if (!name || !email || !contact || !message || !Number.isInteger(travellers) || travellers < 1 || travellers > 20) return;
+  if (!name || !contact || !Number.isInteger(travellers) || travellers < 1 || travellers > 20) return;
 
   const planner = document.getElementById('planner');
   const submit = planner.querySelector('[type="submit"]');
@@ -481,8 +495,8 @@ document.getElementById('planner').onsubmit = async event => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name,
-        contact,
-        email,
+        contact: isEmail ? undefined : contact,
+        email: isEmail ? contact : undefined,
         interest,
         travellers,
         topic,
@@ -496,9 +510,13 @@ document.getElementById('planner').onsubmit = async event => {
     if (!response.ok) throw new Error(planning.error);
     clientRequestId = '';
 
+    const tourName = route?.title || {ru:'Тур пока не выбран',en:'Tour not selected yet',ky:'Саякат азырынча тандала элек'}[language];
+    const reply = {ru:'Свяжемся с вами',en:'We will contact you',ky:'Сиз менен байланышабыз'}[language];
+    const channel = isEmail ? 'Email' : isTelegram ? 'Telegram' : {ru:'Телефон',en:'Phone',ky:'Телефон'}[language];
+    const receipt = {ru:'Заявка принята',en:'Request received',ky:'Өтүнүч кабыл алынды'}[language];
     const routeMemo = route ? `${route.title}\n` : '';
-    const memo = `${name}, ${route ? route.title : planning.interests[0]}\nEmail: ${email}\n${planning.travellers}: ${travellers}\n${planning.topic}: ${topic}\n${planning.month}: ${planning.months[monthIndex]}\n\n${message}\n\n${routeMemo}${planning.memoNote}`;
-    result.textContent = `${name}, ${planning.success}`;
+    const memo = `${name}, ${tourName}\n${channel}: ${contact}\n${planning.travellers}: ${travellers}\n${planning.topic}: ${topic}\n${planning.month}: ${planning.months[monthIndex]}\n\n${message}\n\n${routeMemo}${planning.memoNote}`;
+    result.textContent = `${receipt}. ${tourName}. ${reply} · ${channel}: ${contact}`;
     download.classList.remove('hidden');
     download.onclick = () => {
       const url = URL.createObjectURL(new Blob([memo], { type: 'text/plain;charset=utf-8' }));
@@ -545,9 +563,9 @@ async function hydrateAccountProfile() {
     const data = await response.json();
     if (data.account) {
       const name = document.getElementById('name');
-      const email = document.getElementById('email');
       if (!name.value) name.value = data.account.name;
-      if (!email.value) email.value = data.account.email;
+      const contact = document.getElementById('contact');
+      if (!contact.value) contact.value = data.account.email;
     }
   } catch {}
 }

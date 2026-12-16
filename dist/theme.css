@@ -1,0 +1,43 @@
+.theme-switch {
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  font: 1.35rem/1 system-ui;
+  cursor: pointer;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #15231f;
+  --ink: #edf4ed;
+  --line: #53675d;
+  --surface: #23352e;
+}
+[data-theme="dark"] :is(.panel, .card, form, dialog, .company, .story, .experiences, .estimate, .preview, .company-card, .experience-card, .strip) {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+[data-theme="dark"] :is(input, textarea, select, option, .btn.google, .round, .tabs button, .field input, .badge) {
+  background: #172720;
+  color: var(--ink);
+  border-color: var(--line);
+}
+[data-theme="dark"] :is(.sub, .meta, .note, .results-count, .tour-start, .filter, .estimate span, .card p, .story p, .planning p, details p, .company-card b, #tourDialog dt) {
+  color: #becfc4;
+}
+[data-theme="dark"] :is(footer, .filter.active, .modes [aria-pressed=true], .tabs button.active) {
+  background: #324d40;
+  color: #fff;
+}
+[data-theme="dark"] :is(.panel .btn:not(.primary), .experience-card, .company-card) {
+  color: var(--ink);
+  background-color: var(--surface);
+}
+@media (max-width: 25rem) {
+  header:has(.menu) { gap: .35rem; padding-inline: .65rem; }
+  header:has(.menu) .logo span { display: none; }
+}

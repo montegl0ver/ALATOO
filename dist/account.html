@@ -23,9 +23,11 @@
     #profile, .lead { overflow-wrap: anywhere; }
     #toForm { display: inline-block; margin-block: .5rem; }
   </style>
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js"></script>
 </head>
 <body>
-<header><a href="/"><strong>ALATOO</strong></a><div class="top-actions"><select class="lang" id="language" aria-label="Язык"><option value="ru">RU</option><option value="ky">KY</option><option value="en">EN</option></select><button class="btn hidden" id="logout">Выйти</button></div></header>
+<header><a href="/"><strong>ALATOO</strong></a><div class="top-actions"><button type="button" class="theme-switch" id="themeSwitch" aria-label="Ночной режим">☾</button><select class="lang" id="language" aria-label="Язык"><option value="ru">RU</option><option value="ky">KY</option><option value="en">EN</option></select><button class="btn hidden" id="logout">Выйти</button></div></header>
 <main>
   <section class="panel" id="authPanel">
     <h1 id="authTitle">Личный кабинет</h1>

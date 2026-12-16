@@ -126,7 +126,8 @@
                     "format": "email"
                   },
                   "contact": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Telegram в формате @username или телефон (7–15 цифр). Достаточно одного способа связи: email или contact."
                   },
                   "travellers": {
                     "type": "integer",
@@ -143,7 +144,8 @@
                     ]
                   },
                   "message": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Необязательный комментарий"
                   },
                   "consent": {
                     "type": "boolean",
@@ -177,13 +179,22 @@
                 },
                 "required": [
                   "name",
-                  "email",
-                  "contact",
                   "travellers",
                   "topic",
-                  "message",
                   "consent",
                   "month"
+                ],
+                "anyOf": [
+                  {
+                    "required": [
+                      "email"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "contact"
+                    ]
+                  }
                 ]
               }
             }
