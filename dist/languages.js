@@ -190,7 +190,6 @@ function mergeEnglishFallback(language) {
 
 function applyLanguage(language) {
   const copy = mergeEnglishFallback(language);
-  const routeIds = ['lake', 'mountain', 'culture', 'jyrgalan'];
   document.documentElement.lang = language;
   document.title = copy.title;
   document.querySelector('meta[name="description"]').content = copy.description;
@@ -221,13 +220,15 @@ function applyLanguage(language) {
   document.querySelectorAll('.filter').forEach((el, index) => { el.textContent = copy.filters[index]; });
     document.querySelector('.filters').setAttribute('aria-label', copy.filters[0]);
   document.querySelectorAll('.card').forEach((card, index) => {
-    const route = copy.routes[routeIds[index]];
-    card.querySelector('.badge').textContent = route.badge;
+    const id = card.querySelector('[data-tour]').dataset.tour;
+    const route = copy.routes[id];
+    card.querySelector('.tour-pricing strong').textContent = priceLabel(id, language);
+    card.querySelector('.badge').textContent = route.badge || '';
     card.querySelector('.meta').children[0].textContent = route.duration;
-    card.querySelector('.meta').children[1].textContent = route.pace;
+    card.querySelector('.meta').children[1].textContent = route.pace || '';
     card.querySelector('h3').textContent = route.title;
     card.querySelector('.card-body>p').textContent = route.description;
-    card.querySelector('.card-foot>span').textContent = route.season;
+    card.querySelector('.card-foot>span').textContent = route.season || '';
     card.querySelector('[data-tour]').setAttribute('aria-label', route.aria);
     const startPlace = route.start || 'Бишкек';
     const startLabel = language === 'en' ? 'Starts in' : language === 'ky' ? 'Баштапкы пункт' : 'Старт';
@@ -268,7 +269,7 @@ function applyLanguage(language) {
     : language === 'ky'
       ? ['Саякат', 'Өнөктөштүк', 'Көз карандылык', 'Башка суроо']
       : ['Тур', 'Партнёрство', 'Впечатление', 'Другой вопрос'];
-  document.querySelectorAll('#interest option').forEach((el, index) => { el.textContent = index === 0 ? noTourText : planning.interests[index - 1]; });
+  document.querySelectorAll('#interest option').forEach((el, index) => { el.textContent = index === 0 ? noTourText : copy.routes[el.value].title; });
   document.querySelectorAll('#topic option').forEach((el, index) => { el.textContent = topicTexts[index]; });
   document.querySelectorAll('#month option').forEach((el, index) => { el.textContent = planning.months[index]; });
   setTrailingText(document.querySelector('label[for="consent"]'), planning.consent);
@@ -317,10 +318,6 @@ function applyLanguage(language) {
   document.querySelector('.departures .outline').textContent = extraCopy.departuresButton;
   document.querySelectorAll('.availability').forEach(el => el.textContent = extraCopy.availability);
   document.querySelectorAll('.tour-pricing span:last-child strong').forEach(el => el.textContent = extraCopy.places);
-  const jyrgalanCard = document.querySelector('[data-tour="jyrgalan"]')?.closest('.card');
-  if (jyrgalanCard) {
-    jyrgalanCard.querySelector('.tour-pricing strong').textContent = extraCopy.requestPrice;
-  }
   document.querySelector('.company .eyebrow').textContent = extraCopy.companyEyebrow;
   document.querySelector('.company h2').textContent = extraCopy.companyTitle;
   document.querySelectorAll('.company-card').forEach((el, index) => { el.querySelector('b').textContent = extraCopy.companyLabels[index]; el.querySelector('p').textContent = extraCopy.companyText[index]; });
@@ -343,14 +340,21 @@ function applyLanguage(language) {
   document.querySelector('#tourDialog>p[style]').textContent = copy.dialog[1];
   setLeadingText(document.getElementById('chooseTour'), copy.dialog[2]);
   languageSelect.value = language;
+  updateEstimate();
   try { localStorage.setItem('ala-too-language', language); } catch {}
+}
+
+function priceLabel(id, language) {
+  const price = routePrices[id];
+  if (price == null) return {ru:'Цена по запросу', en:'Price on request', ky:'Баасы суроо-талап боюнча'}[language];
+  return price.toLocaleString(language) + ' KGS';
 }
 
 function updateEstimate() {
   const tour = document.getElementById('interest').value;
   const travellers = Number(document.getElementById('travellers').value);
   const perPerson = routePrices[tour];
-  if (tour === 'jyrgalan') {
+  if (tour && perPerson == null) {
     const requestPrice = languageSelect.value === 'en' ? 'Price on request' : languageSelect.value === 'ky' ? 'Баасы суроо-талап боюнча' : 'Цена по запросу';
     document.getElementById('estimatePerPerson').textContent = requestPrice;
     document.getElementById('estimateTotal').textContent = '—';
@@ -415,7 +419,7 @@ document.querySelectorAll('.experience-theme').forEach(button => button.addEvent
   document.getElementById('plan').scrollIntoView({ behavior: 'smooth' });
 }));
 
-document.querySelectorAll('[data-tour]').forEach(button => {
+function bindTour(button) {
   button.onclick = () => {
     selected = button.dataset.tour;
     const language = languageSelect.value;
@@ -426,15 +430,15 @@ document.querySelectorAll('[data-tour]').forEach(button => {
 
     document.getElementById('dialogText').textContent = route.detail;
     document.getElementById('stopsLabel').textContent = details.labels.stops;
-    document.getElementById('routeStops').textContent = routeDetail.stops;
+    document.querySelector('#tourDialog .route-facts').hidden = !routeDetail;
+    document.querySelector('#tourDialog .route-facts').style.display = routeDetail ? '' : 'none';
+    document.getElementById('routeStops').textContent = routeDetail?.stops || '';
     document.getElementById('activityLabel').textContent = details.labels.activity;
-    document.getElementById('routeActivity').textContent = routeDetail.activity;
+    document.getElementById('routeActivity').textContent = routeDetail?.activity || '';
     document.getElementById('lodgingLabel').textContent = details.labels.lodging;
-    document.getElementById('routeLodging').textContent = routeDetail.lodging;
+    document.getElementById('routeLodging').textContent = routeDetail?.lodging || '';
     document.getElementById('priceTitle').textContent = details.price.title;
-    document.getElementById('routePrice').textContent = button.dataset.tour === 'jyrgalan'
-      ? translations[language].routes.jyrgalan.price
-      : details.price.value;
+    document.getElementById('routePrice').textContent = priceLabel(selected, language);
     document.getElementById('priceNote').textContent = details.price.note;
     document.getElementById('dialogDays').replaceChildren(...route.days.map(day => {
       const item = document.createElement('li');
@@ -443,7 +447,8 @@ document.querySelectorAll('[data-tour]').forEach(button => {
     }));
     document.getElementById('tourDialog').showModal();
   };
-});
+}
+document.querySelectorAll('[data-tour]').forEach(bindTour);
 
 document.getElementById('chooseTour').onclick = () => {
   document.getElementById('interest').value = selected;
@@ -570,7 +575,55 @@ async function hydrateAccountProfile() {
   } catch {}
 }
 
-hydrateSavedContent().finally(() => { applyLanguage(initialLanguage); hydrateAccountProfile(); });
+async function loadCatalog() {
+  const response = await fetch('/api/admin-content?section=tours', {cache: 'no-store'});
+  if (!response.ok) return;
+  const { tours } = await response.json();
+  const container = document.querySelector('.cards');
+  const template = container.querySelector('.card');
+  for (const tour of tours) {
+    const original = translations.ru.routes[tour.id];
+    if (original) {
+      for (const heading of document.querySelectorAll('.departure h3')) {
+        if (heading.textContent === original.title) heading.textContent = tour.title;
+      }
+    }
+    // Keep the existing translations for fields the editor hasn't changed.
+    const originalDays = original?.days;
+    const originalTitle = original?.title;
+    const originalDescription = original?.description;
+    for (const [language, copy] of Object.entries(translations)) {
+      const route = copy.routes[tour.id] ||= {};
+      if (originalTitle !== tour.title) route.title = route.aria = tour.title;
+      if (originalDescription !== tour.description) route.detail = route.description = tour.description;
+      if (JSON.stringify(originalDays) !== JSON.stringify(tour.days)) {
+        route.days = tour.days;
+        const unit = {ru:'Дней', en:'Days', ky:'Күн'}[language];
+        route.duration = tour.days.length ? unit + ': ' + tour.days.length : '';
+      }
+    }
+    routePrices[tour.id] = tour.price;
+    let button = container.querySelector('[data-tour="' + tour.id + '"]');
+    let card = button?.closest('.card');
+    if (!card) {
+      card = template.cloneNode(true);
+      button = card.querySelector('[data-tour]');
+      button.dataset.tour = tour.id;
+      bindTour(button);
+      for (const selector of ['.badge', '.tour-start', '.card-foot>span', '.meta span:nth-child(2)']) {
+        card.querySelector(selector).hidden = true;
+      }
+      container.append(card);
+      document.getElementById('interest').add(new Option(tour.title, tour.id));
+    }
+    card.dataset.type = tour.category;
+    const filter = document.querySelector('.filter.active')?.dataset.filter || 'all';
+    card.hidden = filter !== 'all' && filter !== tour.category;
+    card.querySelector('.photo').style.backgroundImage = tour.photo ? 'url(' + JSON.stringify(tour.photo) + ')' : 'none';
+  }
+}
+
+Promise.allSettled([hydrateSavedContent(), loadCatalog()]).finally(() => { applyLanguage(initialLanguage); hydrateAccountProfile(); });
 
 const routeFromPath = {
   '/tours': 'tours',

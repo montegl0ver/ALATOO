@@ -49,12 +49,43 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "anyOf": [
+                    {
+                      "type": "object"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "tours"
+                      ],
+                      "properties": {
+                        "tours": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Tour"
+                          }
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "section",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tours"
+              ]
+            },
+            "description": "tours — каталог туров. Без параметра — тексты сайта."
+          }
+        ]
       }
     },
     "/api/telegram-lead": {
@@ -155,13 +186,7 @@
                   },
                   "interest": {
                     "type": "string",
-                    "enum": [
-                      "lake",
-                      "mountain",
-                      "culture",
-                      "jyrgalan",
-                      ""
-                    ]
+                    "description": "Идентификатор тура из GET /api/admin-content?section=tours или пустая строка."
                   },
                   "month": {
                     "type": "string",
@@ -689,16 +714,34 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "configured": {
-                      "type": "boolean"
-                    },
-                    "value": {
+                  "anyOf": [
+                    {
                       "type": "object",
-                      "nullable": true
+                      "properties": {
+                        "configured": {
+                          "type": "boolean"
+                        },
+                        "value": {
+                          "type": "object",
+                          "nullable": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "tours"
+                      ],
+                      "properties": {
+                        "tours": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Tour"
+                          }
+                        }
+                      }
                     }
-                  }
+                  ]
                 }
               }
             }
@@ -716,6 +759,19 @@
         "security": [
           {
             "admin": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "section",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tours"
+              ]
+            },
+            "description": "tours — каталог туров. Без параметра — тексты сайта."
           }
         ]
       },
@@ -767,11 +823,32 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object"
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Tour"
+                  }
+                ]
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "section",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tours"
+              ]
+            },
+            "description": "tours — каталог туров. Без параметра — тексты сайта."
+          }
+        ],
+        "description": "При section=tours тело запроса — один Tour. Сохранение публикует тур."
       },
       "delete": {
         "tags": [
@@ -1025,6 +1102,58 @@
         "properties": {
           "error": {
             "type": "string"
+          }
+        }
+      },
+      "Tour": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "description",
+          "photo",
+          "category",
+          "price",
+          "days"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID существующего тура или tour-UUID для нового"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1200
+          },
+          "photo": {
+            "type": "string",
+            "description": "HTTPS URL или пустая строка"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "lake",
+              "mountain",
+              "culture"
+            ]
+          },
+          "days": {
+            "type": "array",
+            "maxItems": 90,
+            "items": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          },
+          "price": {
+            "type": "integer",
+            "minimum": 1,
+            "nullable": true,
+            "description": "Цена за человека в сомах. null — по запросу."
           }
         }
       }

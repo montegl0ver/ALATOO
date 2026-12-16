@@ -2,12 +2,7 @@ const crypto = require('crypto');
 const storage = require('../lib/admin/storage');
 const { getCustomer } = require('../lib/account/auth');
 
-const interests = {
-  lake: 'Вокруг Иссык-Куля',
-  mountain: 'Тропами Ала-Арчи',
-  culture: 'Под небом Сон-Куля',
-  jyrgalan: 'Пешком по Джыргалану',
-};
+const catalog = require('../lib/tours');
 
 const topics = new Set(['tour', 'partner', 'experience', 'other']);
 const months = new Set(['Пока выбираю', 'Июнь', 'Июль', 'Август', 'Сентябрь']);
@@ -58,7 +53,11 @@ module.exports = async function handler(req, res) {
   const topic = clean(body.topic, 20);
   const message = clean(body.message, 1500);
   const consent = body.consent === true;
-  const interest = typeof body.interest === 'string' && body.interest ? interests[body.interest] : '';
+  let interest = '';
+  if (body.interest) {
+    try { interest = await catalog.titleFor(body.interest); }
+    catch { return res.status(503).json({ error: 'Не удалось проверить выбранный тур.' }); }
+  }
   const month = clean(body.month, 24);
 
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);

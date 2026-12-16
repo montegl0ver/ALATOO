@@ -29,7 +29,22 @@
         <div class="field full"><label for="experienceTitle">Заголовок «Впечатления»</label><input id="experienceTitle"></div>
         <div class="field full"><label for="planningTitle">Заголовок формы</label><textarea id="planningTitle"></textarea></div>
       </div>
-      <div class="actions"><button class="btn primary" id="save">Сохранить</button><button class="btn" id="export">Экспорт JSON</button><label class="btn" for="importFile">Импорт JSON</label><input class="hidden" id="importFile" type="file" accept="application/json"><button class="btn" id="openLeads">Заявки</button><button class="btn danger" id="restore">Восстановить исходный текст</button></div>
+      <div class="actions"><button class="btn primary" id="save">Сохранить</button><button class="btn" id="export">Экспорт JSON</button><label class="btn" for="importFile">Импорт JSON</label><input class="hidden" id="importFile" type="file" accept="application/json"><button class="btn" id="openTours">Туры</button><button class="btn" id="openLeads">Заявки</button><button class="btn danger" id="restore">Восстановить исходный текст</button></div>
+      <section class="hidden" id="tourPanel">
+        <h2>Туры</h2>
+        <label for="tourList">Выберите тур для редактирования</label>
+        <select id="tourList"></select>
+        <form id="tourEditor" class="grid">
+          <label class="field">Название<input name="title" maxlength="120" required></label>
+          <label class="field">Категория<select name="category"><option value="lake">Озёра и отдых</option><option value="mountain">Походы в горы</option><option value="culture">Культура кочевников</option></select></label>
+          <label class="field full">Описание<textarea name="description" maxlength="1200" required></textarea></label>
+          <label class="field">Ссылка на фотографию (HTTPS)<input name="photo" type="url" pattern="https://.+" maxlength="2048"></label>
+          <label class="field">Цена за человека, сом (пусто — по запросу)<input name="price" type="number" min="1" step="1"></label>
+          <label class="field full">Программа по дням (одна строка на день)<textarea name="days" rows="6"></textarea></label>
+          <button class="btn primary" type="submit">Сохранить тур</button>
+        </form>
+        <p role="status" id="tourStatus"></p>
+      </section>
       <section class="hidden" id="leadsPanel"><h2>Заявки</h2><div class="lead-list" id="adminLeads"></div></section>
       <div class="preview hidden" id="preview"></div>
       <div class="status" id="status" role="status"></div>
@@ -61,5 +76,6 @@ $('openLeads').onclick=()=>{const panel=$('leadsPanel');panel.classList.toggle('
 $('restore').onclick=async()=>{if(!confirm('Восстановить исходные тексты для всех языков?'))return;const r=await fetch('/api/admin/content',{method:'DELETE',headers:{'x-csrf-token':csrf}});const d=await r.json().catch(()=>({}));if(r.ok){savedContent={};content={};locales.forEach(l=>{savedContent[l]=blank();content[l]=blank()});renderTabs();fill();$('status').textContent='Исходный текст восстановлен.'}else $('status').textContent=d.error||'Не удалось восстановить.'};
 checkSession();
 </script>
+<script src="/admin-tours.js"></script>
 </body>
 </html>
